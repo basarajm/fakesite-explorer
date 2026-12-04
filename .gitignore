@@ -1,0 +1,21 @@
+# 탐지 실행 결과물 (대용량 스캔 CSV, ZIP, SQLite DB, 스크린샷, 증거 패키지)
+output/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# OS / Editor / Tooling
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.claude/
+*.log
+*.tmp

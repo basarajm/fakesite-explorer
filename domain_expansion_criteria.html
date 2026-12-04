@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>브루트포스 후보 도메인 확장 기준</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  body { font-family: -apple-system, "Malgun Gothic", "Segoe UI", sans-serif; color: #1a1a1a;
+         max-width: 980px; margin: 1.2rem auto; padding: 0 1rem; font-size: 13px; line-height: 1.5; }
+  h1 { font-size: 1.4rem; margin: 0 0 .2rem; border-bottom: 2px solid #1a1a1a; padding-bottom: .4rem; }
+  .sub { color: #555; margin: .3rem 0 .8rem; }
+  h2 { font-size: 1rem; margin: 1rem 0 .35rem; }
+  .lead { background: #f5f5f5; border-radius: 6px; padding: .6rem .9rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  th, td { border: 1px solid #ddd; padding: .3rem .5rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  th { background: #fafafa; }
+  td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  code { background: #eee; padding: 0 .25rem; border-radius: 3px; font-size: .95em; }
+  .grp td { background: #eef3fb; font-weight: 600; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  ul { margin: .2rem 0; padding-left: 1.1rem; }
+  .foot { color: #666; font-size: 11px; margin-top: .8rem; }
+  @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+  @media print { body { margin: 0; max-width: none; font-size: 11.5px; } }
+</style></head>
+<body>
+<h1>브루트포스 후보 도메인 확장 기준</h1>
+<p class="sub">FakeSite Explorer · 기준 도메인 <code>shinyoung.com</code> · 현재 생성 규칙 기준 후보 <b>3,420,554개</b> (2026-11-27)</p>
+
+<div class="lead">
+공식 이름 <code>shinyoung</code> 하나에서 출발해 <b>① 이름을 비틀고, ② 뒤에 말을 붙이고, ③ 도메인 끝(TLD)을 바꾸는</b>
+세 방향으로 후보를 만든다. 규칙은 모두 <b>실제로 확인된 사칭 사례</b>에서 역산했고, 후보가 곱셈으로 폭증하지 않도록
+확신도에 따라 조합 범위를 다르게 둔다. 만든 후보는 DNS 등록 확인 → 웹 접속 → 페이지 내 "신영증권" 키워드 확인 순으로 걸러낸다.
+</div>
+
+<h2>1. 후보를 만드는 규칙 (근거 사례 포함)</h2>
+<table>
+<tr><th style="width:17%">규칙 (source)</th><th style="width:30%">만드는 방식 · 예시</th><th>근거</th><th style="width:9%">후보 수</th></tr>
+<tr class="grp"><td colspan="4">A. 이름 자체를 바꾸는 방식</td></tr>
+<tr><td>오타 변형<br><code>omission</code> 등</td><td>글자 탈락·삽입·치환·순서 바꿈·반복·하이픈·모음 교체 (dnstwist 표준)<br><code>shinyoun.com</code>, <code>shin-young.com</code></td>
+  <td>가장 흔한 타이포스쿼팅. 적발 사례 <code>shinyouncvs.com</code>도 g 탈락 + 접미사</td><td class="n">약 270</td></tr>
+<tr><td>유사문자 치환<br><code>lookalike</code></td><td>눈으로 구분이 어려운 글자로 1~2곳 교체: <code>i↔l↔1</code>, <code>m→rn</code>, <code>d→cl</code>, <code>w→vv</code>, 키릴·그리스 문자(<code>α</code>, <code>а</code>; punycode로 변환해 조회)</td>
+  <td>해외 사례 <code>αmazon.com</code>, <code>rnicrosoft.com</code></td><td class="n">2,739</td></tr>
+<tr><td>오타 + 유사문자<br><code>typo+lookalike</code>, <code>…2</code></td><td>오타 변형 뒤에 유사문자를 1곳(또는 2곳) 치환<br><code>shinyong</code>(u 탈락) + <code>i→l</code> = <code>shlnyong.com</code></td>
+  <td>실제 사칭 사례 <code>shlnyong.com</code>이 기존 후보에 없어 놓쳤던 것을 계기로 추가 (2026-10-16)</td><td class="n">61,675<br>298,990</td></tr>
+<tr><td>유니코드 유사문자<br><code>homoglyph</code></td><td>dnstwist 유사문자 퍼저 약 6천 개를 핵심 TLD 5개로 확장</td><td>비ASCII 위장 도메인</td><td class="n">30,315</td></tr>
+<tr><td>로마자 표기 변형<br><code>romanization</code> 등</td><td>"신영"의 다른 표기 11개를 별도 기준 이름으로 삼아 단독·접미사·오타·유사문자 조합<br><code>sinyeong.com</code>, <code>shinyeong-sec.co.kr</code></td>
+  <td>현행 표기법 <code>sinyeong</code> 등은 원본에서 오타 2회 이상 떨어져 기존 규칙으로 생기지 않음 (2026-11-13)</td><td class="n">약 75,000</td></tr>
+<tr><td>한글 도메인<br><code>hangul</code></td><td>한글 이름 45개 × TLD 15개(<code>.한국</code> 포함), punycode로 조회<br><code>신영증권.com</code>, <code>신용증권.kr</code></td>
+  <td>한글 이름을 그대로 등록하는 사칭 대비 (2026-11-23)</td><td class="n">375</td></tr>
+<tr class="grp"><td colspan="4">B. 이름 앞뒤에 말을 붙이는 방식 (접두사·접미사)</td></tr>
+<tr><td>접두사 조합<br><code>prefix</code></td><td>접두사 36개(<code>my m www login secure mts hts cs event pay account</code> 등, 11-27 16개 추가) + 원본·표기 변형·오타 이름<br><code>my-shinyoung.com</code>, <code>m-shinyoun.kr</code></td>
+  <td>모바일·로그인 페이지를 흉내 내는 앞쪽 콤보스쿼팅 (2026-11-13)</td><td class="n">183,258</td></tr>
+<tr><td>접두사 + 접미사<br><code>prefix+suffix</code></td><td>접두사 20개 + 원본 이름 + 핵심 접미사 77개<br><code>m-shinyoung-login.com</code></td>
+  <td>앞뒤에 모두 말을 붙이는 로그인·모바일 위장 (2026-11-23)</td><td class="n">109,512</td></tr>
+<tr><td>숫자 접미사<br><code>number</code></td><td>원본·로마자 표기 이름 + 숫자 0~99, 연도 등 × TLD 18개<br><code>shinyoung1.com</code>, <code>sinyeong-2026.xyz</code></td>
+  <td>숫자를 붙인 이벤트·지점 사칭 대비 (2026-11-27)</td><td class="n">43,704</td></tr>
+<tr><td>접미사 조합<br><code>dictionary</code>, <code>dictionary+tld</code></td><td>이름 + 핵심 접미사 77개, 구분자 없음/하이픈<br><code>shinyoung-web.com</code>, <code>shinyoungtrading.co.kr</code></td>
+  <td>적발 패턴 <code>web·home·invest·funds·wap·cvs</code> + 업종 직결어(trust, investment, etf 등 투자/증권 용어)</td><td class="n">2,002</td></tr>
+<tr><td>폭넓은 예상어<br><code>extended_dictionary</code></td><td>이름 + 예상 접미사 43개(조직 표현, 로그인/보안, 코인 등)</td><td>확신도는 낮지만 넓게 커버. 이름 하나에만 붙여 비용이 작음</td><td class="n">1,031</td></tr>
+<tr><td>오타 + 접미사<br><code>typo+suffix</code>, <code>typo+extended_suffix</code></td><td>오타 변형 약 250개 × 접미사 × 구분자 2 × TLD 18개<br><code>shinyoun</code> + <code>cvs</code> = <code>shinyouncvs.com</code></td>
+  <td>실제 적발 도메인이 이 유형. 핵심 접미사는 전부, 예상어도 체이닝(2026-09-19)</td><td class="n">418,418<br>233,651</td></tr>
+<tr><td>복합 접미사<br><code>compound_dictionary</code></td><td>신탁·자산관리 단어 14개에서 2~3단어 순열<br><code>shinyoungfamilyheritagetrust.com</code></td>
+  <td>실제 존재한 사례 <code>familytrust</code>, <code>familyheritagetrust</code> 계열이 후보에 없어 추가</td><td class="n">52,052</td></tr>
+<tr><td>유사문자 + 접미사<br><code>lookalike+suffix</code></td><td>치환한 이름 + 접미사<br><code>shlnyong-web.com</code></td><td>치환 이름에 흔한 접미사를 붙이는 변형</td><td class="n">26,400</td></tr>
+</table>
+
+<div class="two">
+<div>
+<h2>2. 도메인 끝(TLD)을 정하는 기준</h2>
+<ul>
+  <li><b>전체 목록 18개</b>: <code>.com .net .co.kr .kr .com.kr .org .info .site .xyz .cc .biz .shop .top .vip .online .store .co .app</code> — 이름만 바꾼 단순 조합에 사용</li>
+  <li><b>오타 체이닝용 18개</b>(전체 목록과 동일): 오타 × 접미사 × TLD가 곱해져 TLD 1개당 후보 약 14만 개. 국내 금융사가 쓰는 <code>.co.kr/.com.kr/.kr</code>와 피싱에 흔한 <code>.xyz .cc .shop .top .vip .online</code> 등을 포함</li>
+  <li><b>유사문자 후보도 18개 전체</b>에 적용 (2026-10-30 12개, 2026-11-06 18개로 확장)</li>
+  <li><b>확장 TLD 대역 86개</b> (<code>extended_tlds</code>, 2026-11-23 46개, 11-27 86개, 와일드카드 DNS <code>.ws .ph</code> 제외): <code>.finance .money .or.kr .live .click .io</code> 등. 오타 × 접미사 곱셈 없이 핵심 조합만 붙여 TLD 1개당 약 2,400건 (합계 109,296)</li>
+</ul>
+</div>
+<div>
+<h2>3. 비용을 통제하는 원칙</h2>
+<ul>
+  <li><b>핵심(77개) vs 예상(43개)</b>: 확신도 높은 단어만 모든 조합에 쓰고, 불확실한 단어는 처음엔 저비용 조합에만 사용. 실제 사례가 확인되면 핵심으로 승격</li>
+  <li><b>곱셈 구조 주의</b>: 오타 약 250 × 접미사 120 × 구분자 2 × TLD 18. 접미사 1개는 수만 건, TLD 1개는 약 14만 건 증가</li>
+  <li><b>증분 스캔</b>: <code>--only-new</code>로 이미 확인한 후보는 건너뛰고 늘어난 부분만 검사</li>
+</ul>
+</div>
+</div>
+
+<h2>4. 의도적으로 포함하지 않은 것과 한계</h2>
+<ul>
+  <li>dnstwist 유사문자 후보를 오타·접미사와 전부 체이닝하는 것은 제외 — 수백만 건으로 늘고 실사용 사례가 드묾 (유사문자는 이름 단독·접미사 1회까지만)</li>
+  <li>오타 2회 이상 + 치환, 치환표에 없는 글자 쌍, 사전에 없는 완전히 새로운 업종 키워드는 놓칠 수 있음 → <b>새 사칭 사례를 발견하면 접미사 사전·치환표에 추가하는 것이 정상적인 운영 방법</b></li>
+  <li>검토를 마친 무관 도메인은 <code>reviewed_unrelated</code>, 적발 확정 도메인은 <code>blacklist_confirmed</code>로 관리해 재스캔 때 반복 노출되지 않음</li>
+</ul>
+
+<p class="foot">설정 위치: <code>config/keywords.yaml</code>(접미사·TLD), <code>src/domain_scan.py</code>(생성 규칙·치환표), 상세 설명은 <code>README.md</code>. 후보 수는 2026-11-27 기준 생성 규칙(합계 3,420,554개, 규칙별 표는 10-16 스캔 기준)이며 사전·TLD를 바꾸면 달라진다.</p>
+</body></html>

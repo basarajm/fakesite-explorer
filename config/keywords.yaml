@@ -1,0 +1,442 @@
+# 콤보스쿼팅(combosquatting) 키워드/TLD 사전과 페이지 판정 키워드, 검색 쿼리 목록
+# 기적발 도메인 패턴(-web, -home, -invest, -funds, -wap, cvs)에서 추출 + 증권/금융업 일반 키워드로 확장
+# 2026-08-20: shinyounginvestment.com, shinyoung-trust.com, shinyoungfamilytrust.com,
+# shinyoungfamilyheritagetrust.com 등 신탁/자산관리(트러스트) 계열 실사례를 반영해 대폭 확장.
+#
+# 접미사를 오타(typo) 변형과 체이닝하면 후보 수가 "타이포 변형 개수 x 접미사 수 x TLD 수"로
+# 곱해져서 폭발적으로 늘어난다 (현재 타이포 변형만 약 240개). 그래서 두 단계로 나눈다:
+#   - combosquat_suffixes: 실사례로 확인됐거나 확신도가 높은 핵심 단어만. dnstwist 사전 퍼저 +
+#     오타 체이닝(typo+suffix) + 원본 이름 전체 TLD 조합(dictionary+tld)에 전부 사용됨 - 비용이
+#     가장 큰 곳이라 신중하게 유지.
+#   - extended_suffixes: 확신도는 낮지만 폭넓게 커버하고 싶은 단어들. domain_scan.py가 "원본
+#     이름 + 접미사 + TLD" 조합에만 저비용으로 사용한다(오타 변형과는 체이닝하지 않음) - 그래서
+#     아무리 늘려도 후보 수가 선형으로만 증가한다. 새로운 사칭 패턴을 넓게 실험해보고 싶으면
+#     여기에 추가하면 된다.
+
+# base + separator + suffix 조합으로 후보 도메인 생성 (separator: '' 또는 '-')
+combosquat_suffixes:
+  - web
+  - home
+  - invest
+  - investment
+  - funds
+  - fund
+  - wap
+  - cvs
+  - online
+  - plus
+  - secu
+  - stock
+  - trade
+  - bank
+  - pay
+  - vip
+  - group
+  - holdings
+  - asset
+  - capital
+  - korea
+  - kr
+  - kor
+  - fn
+  - fss
+  - login
+  - member
+  - trust
+  - wealth
+  - family
+  - heritage
+  - legacy
+  - private
+  - premium
+  - elite
+  - management
+  - advisory
+  - office
+  - global
+  - consulting
+  - partners
+  - finance
+  - financial
+  - securities
+  - broker
+  - exchange
+  - credit
+  - service
+  - mobile
+  - app
+  - mypage
+  - account
+  - secure
+  - safe
+  - official
+  # 투자/증권 일반 용어 (2026-08-20: extended_suffixes에서 핵심 접미사로 승격 - 신영증권 업종과
+  # 직결되는 확신도 높은 단어라 오타 체이닝까지 전부 적용해야 한다고 판단)
+  - investing
+  - investor
+  - trading
+  - trader
+  - brokerage
+  - market
+  - markets
+  - equity
+  - equities
+  - bond
+  - bonds
+  - portfolio
+  - index
+  - etf
+  - reit
+  - derivative
+  - forex
+  - fx
+  - am        # 자산운용(asset management) 약어
+  - pb        # 프라이빗뱅킹(private banking) 약어
+  - ib        # 투자은행(investment banking) 약어
+  - fintech
+  # 2026-11-13: 증권사 도메인에 흔한 약어(예: 증권사명+sec) - 핵심 접미사로 바로 추가
+  - sec
+
+# combosquat_suffixes(위)만큼 확신도는 없지만 폭넓게 커버하기 위한 예상 접미사. 원본 이름과만
+# 결합하고(오타 변형과 체이닝하지 않음) 비용이 저렴해서 자유롭게 늘려도 된다. 카테고리별로 정리:
+extended_suffixes:
+  # 은행/여신/연금
+  - banking
+  - loan
+  - pension
+  - retirement
+  - savings
+  # 회사/조직 표현
+  - corp
+  - corporation
+  - company
+  - partnership
+  - advisors
+  - systems
+  - solutions
+  - services
+  - international
+  - co
+  # 로그인/보안 등 피싱에서 흔한 접근 관련 단어
+  - signin
+  - verify
+  - verification
+  - auth
+  - direct
+  - real
+  - genuine
+  - certified
+  # 일반 웹/호스팅
+  - portal
+  - cs        # 고객센터(customer service) 약어
+  - center
+  - help
+  - customer
+  - gold
+  - platinum
+  - new
+  - next
+  - pro
+  # 최근 유행하는 코인/가상자산 관련 사칭 패턴 대비
+  - crypto
+  - coin
+  - token
+  - wallet
+  - mining
+  - blockchain
+  # 자주 붙는 숫자 패턴
+  - "24"
+  - "365"
+  - "21"
+  - "1"
+  # 2026-11-23: 이름 뒤에 TLD 글자를 붙여 공식 주소처럼 보이게 하는 패턴 (shinyoung-com.net,
+  # shinyoungcokr.xyz 등)
+  - com
+  - cokr
+
+# combosquat_suffixes 중 신탁/자산관리 업계에서 여러 단어를 이어붙인 복합 브랜드명을 흔히 쓰는
+# 단어들만 추린 부분집합. domain_scan.py가 이 목록에서 2~3단어 순열 조합(family+trust=familytrust,
+# family+heritage+trust=familyheritagetrust 등)을 별도로 생성한다. 후보 폭발을 막기 위해
+# combosquat_suffixes 전체가 아니라 이 작은 부분집합에서만 조합한다.
+compound_suffix_words:
+  - family
+  - heritage
+  - legacy
+  - private
+  - wealth
+  - trust
+  - asset
+  - management
+  - capital
+  - holdings
+  - office
+  - global
+  - financial
+  - group
+
+# 2026-11-13: "신영"의 다른 로마자 표기. 현행 로마자 표기법(sinyeong)과 관용 표기가 섞여 있어
+# 오타 1~2회로는 닿지 않는 이름(shinyeong, sinyeong 등)이 생긴다. domain_scan.py가 각 표기를
+# 별도의 기준 이름으로 보고 단독/접미사/오타/유사문자 조합을 만든다.
+romanization_variants:
+  - sinyoung
+  - shinyeong
+  - sinyeong
+  - shinyung
+  - sinyung
+  - shinyong
+  - sinyong
+  - shinyeoung
+  - sinyeoung
+  - shinyeung
+  - sinyeung
+
+# 2026-11-13: 이름 앞에 붙는 접두사(my-shinyoung, m-shinyoung, login-shinyoung 등).
+# 접미사만으로는 잡히지 않는 앞쪽 콤보스쿼팅 패턴이다.
+combosquat_prefixes:
+  - my
+  - m
+  - www
+  - web
+  - login
+  - secure
+  - official
+  - korea
+  - kr
+  - go
+  - app
+  - mobile
+  - mts
+  - hts
+  - new
+  - the
+  - i
+  - e
+  - real
+  - vip
+  # 2026-11-27: 고객 응대·계좌·이벤트 페이지를 흉내 내는 접두사 추가
+  - cs
+  - help
+  - event
+  - ir
+  - pay
+  - auth
+  - account
+  - bank
+  - stock
+  - invest
+  - trade
+  - smart
+  - online
+  - direct
+  - fund
+  - safe
+
+# 2026-11-27: 이름 뒤 숫자(shinyoung1, shinyoung-2026 등). 원본 이름과 로마자 표기 변형에
+# 체이닝 TLD 18개로 붙인다. 0~99와 최근 연도.
+number_suffixes:
+  range: [0, 99]
+  extra: ["2024", "2025", "2026", "2027", "000", "777", "888", "119", "1004"]
+
+separators:
+  - ""
+  - "-"
+
+tlds:
+  - .com
+  - .net
+  - .co.kr
+  - .kr
+  - .com.kr
+  - .org
+  - .info
+  - .site
+  - .xyz
+  - .cc
+  - .biz
+  - .shop
+  # 2026-11-06: 피싱 악용이 잦은 신규 gTLD와 .co/.app 추가
+  - .top
+  - .vip
+  - .online
+  - .store
+  - .co
+  - .app
+
+# 2026-11-23: 확장 TLD 대역. 위 tlds(18개)처럼 오타 변형 x 접미사 전체와 곱하면 TLD 1개당 약
+# 14만 건이 늘어나므로, 여기 TLD에는 "원본 이름/로마자 표기/오타 변형 단독 + 원본 이름 + 접미사 +
+# 접두사 + 유사문자 1회 치환"만 붙인다 (TLD 1개당 약 2~3천 건).
+extended_tlds:
+  # 국내 2단계 도메인
+  - .or.kr
+  - .ne.kr
+  - .pe.kr
+  - .re.kr
+  # 금융/투자 관련 gTLD
+  - .finance
+  - .money
+  - .investments
+  - .capital
+  - .fund
+  - .bond
+  - .exchange
+  - .trade
+  - .market
+  - .group
+  - .global
+  # 피싱 악용이 잦은 저가 gTLD
+  - .live
+  - .click
+  - .link
+  - .help
+  - .support
+  - .pro
+  - .club
+  - .icu
+  - .cyou
+  - .buzz
+  - .fun
+  - .life
+  - .world
+  - .today
+  - .best
+  - .work
+  - .one
+  - .ltd
+  - .services
+  - .center
+  - .website
+  - .space
+  - .tech
+  - .digital
+  - .cloud
+  # 범용/해외 국가 도메인
+  - .io
+  - .me
+  - .asia
+  - .tv
+  - .us
+  - .cn
+  - .hk
+  - .jp
+  # 2026-11-27 추가 (.ws/.ph는 와일드카드 DNS라 아무 이름이나 등록된 것처럼 응답해 제외 - 실측 2,309개 전부 응답)
+  - .co.uk
+  - .ai
+  - .gg
+  - .la
+  - .to
+  - .nl
+  - .de
+  - .eu
+  - .ca
+  - .in
+  - .tw
+  - .sg
+  - .vn
+  - .net.cn
+  - .com.cn
+  - .com.hk
+  - .bank
+  - .insurance
+  - .credit
+  - .loans
+  - .cash
+  - .gold
+  - .company
+  - .business
+  - .solutions
+  - .network
+  - .systems
+  - .agency
+  - .email
+  - .page
+  - .dev
+  - .mobi
+  - .rest
+  - .bar
+  - .sbs
+  - .cfd
+  - .lol
+  - .win
+
+# 2026-11-23: 한글 도메인(IDN). 신영증권.com, 신영증권.한국처럼 한글 이름 그대로 등록하는 사칭
+# 대비. DNS 조회는 punycode(xn--)로 변환해서 한다. .co.kr/.com.kr은 한글 등록이 안 돼 제외된다.
+hangul_names:
+  - 신영증권
+  - 신영
+  - 신영투자
+  - 신영금융
+  - 신영자산
+  - 신영자산운용
+  - 신영증권사
+  - 신영증권주식
+  - 신영증권공식
+  - 신영증권로그인
+  - 신영증권고객센터
+  - 신영증권앱
+  - 신영인베스트
+  - 신영투자증권
+  - 신영금융투자
+  # 모양·발음이 비슷한 한글 표기
+  - 신엉증권
+  - 신영중권
+  - 신영증귄
+  - 싄영증권
+  - 산영증권
+  - 선영증권
+  - 신명증권
+  - 신용증권
+  - 신양증권
+  - 신영증건
+  # 2026-11-27 추가
+  - 신영증권주식회사
+  - 신영증권본사
+  - 신영증권지점
+  - 신영증권이벤트
+  - 신영증권계좌
+  - 신영증권대출
+  - 신영증권상담
+  - 신영증권센터
+  - 신영증권몰
+  - 신영펀드
+  - 신영주식
+  - 신영트레이딩
+  - 신영자산관리
+  - 신영신탁
+  - 신영패밀리오피스
+  - 신영증권HTS
+  - 신영증권MTS
+  - 신영증권투자
+  - 신영증권앱설치
+  - 신영스탁
+
+hangul_tlds:
+  - .com
+  - .net
+  - .kr
+  - .한국
+  - .org
+  - .info
+  - .biz
+  - .site
+  - .xyz
+  - .shop
+  - .top
+  - .online
+  - .store
+  - .co
+  - .app
+
+# 접속에 성공한 후보 페이지의 HTML/타이틀에서 이 문자열들 중 하나라도 발견되면 사칭 의심으로 판정
+page_keywords:
+  - 신영증권
+  - "Shinyoung Securities"
+  - SHINYOUNG
+
+# 검색엔진(search_scan.py)에 넣을 쿼리 목록
+search_queries:
+  - 신영증권
+  - 신영증권 공식
+  - 신영증권 로그인
+  - 신영증권 입금계좌
+  - 신영증권 고객센터
+  - 신영증권 비대면계좌

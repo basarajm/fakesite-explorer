@@ -1,0 +1,55 @@
+# 신영증권 공식/사칭 도메인 목록
+# whitelist: 오탐 제거용 - 공식 도메인은 여기 추가
+# blacklist_confirmed: 이미 적발되어 알고 있는 사칭 도메인 (재탐지 시 중복 리포트 방지용으로 상태만 표시)
+# reviewed_unrelated: 사람이 직접 검토해 "신영증권과 무관한 사이트(다른 신영OO 계열사, 동명이인/동명업체 등)"로
+#   확인을 마친 도메인. whitelist(=우리 소유 공식 도메인)와는 다르고, blacklist_confirmed(=사칭 확정)와도
+#   다르다 - "검토는 끝났고 사칭이 아님"만 의미한다. 여기 등록된 도메인은 이후 domain_scan.py/search_scan.py
+#   재실행과 report.py 리포트에서 REVIEWED_UNRELATED로 태깅되어 신규 의심 목록에 다시 나타나지 않는다.
+#   (2026-09-11: "사칭 사이트 탐지결과_20260908.xlsx"에서 사용자가 직접 검토해 노란색 표시를 지운 항목들을
+#   반영. 값은 검토 시 확인한 실제 사이트 정체를 적어 근거를 남긴다.)
+
+whitelist:
+  - shinyoung.com
+  - www.shinyoung.com
+
+blacklist_confirmed:
+  - shinyouncvs.com
+  - shinyoung-web.com
+  - shinyoungweb.com
+  - shinyoungfunds.com
+  - shinyounginvest.com
+  - shinyoungwap.com
+  - shinyoung-wap.com
+  - shinyounghome.com
+  - shinyoung-home.com
+  - shlnyong.com
+
+reviewed_unrelated:
+  shinyounggroup.co.kr: "실제 신영그룹"
+  shinyyoung.com: "샤이니 영 아트갤러리"
+  shonyoung.com: "중국 미용 의료 서비스"
+  gncine.kr: "강릉독립예술극장 신영"
+  namu.wiki: "신영그룹에 대한 나무위키"
+  shin-young.com: "㈜신영냉기"
+  shinyoung-global.com: "신영금속㈜"
+  shinyoung21.com: "실제 신영그룹"
+  shinyoungam.co.kr: "실제 신영그룹"
+  shinyoungam.com: "실제 신영그룹"
+  shinyoungapp.co.kr: "신영감정평가사 사무소"
+  shinyoungasset.com: "실제 신영그룹"
+  shinyounggroup.com: "실제 신영그룹"
+  shinyoungi.com: "신영화성"
+  shinyoungkor.com: "신영ENG"
+  shym.co.kr: "주식회사 신영 (자체부품, 금형제작)"
+  sy-21.com: "소방용품 및 플라스틱 제조업체"
+  chinyoungkorea.com: "사용자 직접 확인 완료 - 신영증권과 무관 (2026-10-19)"
+  shanyoung.com: "사용자 직접 확인 완료 - 신영증권과 무관 (2026-10-19)"
+  shinyoeng.com: "사용자 직접 확인 완료 - 신영증권과 무관 (2026-10-19)"
+  shinyoung.net: "사용자 직접 확인 완료 - 신영증권과 무관 (2026-10-19)"
+  sm.ozform.kr: "사용자 직접 확인 완료 - 출처가 명확한 정상 사이트, 신영증권과 무관 (2026-11-03)"
+  shinyong.kr: "사용자 직접 확인 완료 - 출처가 명확한 정상 사이트, 신영증권과 무관 (2026-11-03)"
+  sinyoung.biz: "사용자 직접 확인 완료 - 출처가 명확한 정상 사이트, 신영증권과 무관 (2026-11-03)"
+  slimyoung.co.kr: "사용자 직접 확인 완료 - 출처가 명확한 정상 사이트, 신영증권과 무관 (2026-11-03)"
+  shinmyoung.kr: "사용자 직접 확인 완료 - sm.ozform.kr로 넘어감(sm.ozform.kr은 출처가 명확한 정상 사이트), 신영증권과 무관 (2026-11-03)"
+  shinyong.co.kr: "사용자 직접 확인 완료 - www.shinyong.co.kr, 신영증권과 무관 (2026-11-10)"
+  shinyoung.me: "사용자 직접 확인 완료 - 신영증권과 무관 (2026-11-27)"

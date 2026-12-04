@@ -1,0 +1,7 @@
+dnstwist>=20240117
+requests>=2.31
+PyYAML>=6.0
+pandas>=2.0
+playwright>=1.40
+dnspython>=2.6
+Pillow>=10.0

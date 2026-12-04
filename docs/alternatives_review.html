@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신영증권 사칭 사이트 탐지 고도화 — 대안 검토 및 비교 보고서 (금융소비자보호팀)</title>
+<style>
+@page { size: A4; margin: 14mm; }
+body { font-family: -apple-system, "Malgun Gothic", "Segoe UI", sans-serif; max-width: 980px;
+       margin: 2rem auto; padding: 0 1.5rem 4rem; color: #1a1a1a; line-height: 1.65; }
+h1 { font-size: 1.6rem; border-bottom: 2px solid #1a1a1a; padding-bottom: 0.5rem; }
+h2 { font-size: 1.22rem; margin-top: 2.2rem; border-bottom: 1px solid #d0d7de; padding-bottom: 0.3rem; page-break-after: avoid; }
+h3 { font-size: 1.02rem; margin-top: 1.5rem; color: #8c2318; page-break-after: avoid; }
+p, li { font-size: 0.92rem; }
+table { border-collapse: collapse; width: 100%; margin: 0.9rem 0 1.3rem; font-size: 0.84rem; }
+th, td { border: 1px solid #d0d7de; padding: 0.45rem 0.55rem; text-align: left; vertical-align: top; }
+th { background: #f3f6fa; font-weight: 600; }
+tr:nth-child(even) { background: #fafbfc; }
+code { background: #eef1f4; padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.88em; }
+blockquote { background: #f4f8fd; border-left: 4px solid #1a5fb4; margin: 1rem 0; padding: 0.8rem 1.1rem; color: #222; border-radius: 0 6px 6px 0; }
+a { color: #1a5fb4; text-decoration: none; }
+a:hover { text-decoration: underline; }
+ul, ol { padding-left: 1.35rem; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 1.6rem 0; }
+@media print {
+  body { margin: 0; padding: 0; max-width: none; font-size: 11px; }
+  table { font-size: 10px; }
+  h2 { margin-top: 1.4rem; }
+}
+</style></head>
+<body>
+<h1 id="신영증권-사칭-사이트-탐지-고도화-대안-검토-및-비교-보고서">신영증권 사칭 사이트 탐지 고도화 — 대안 검토 및 비교 보고서</h1>
+<ul><li><strong>수신 / 주관부서</strong>: 금융소비자보호팀</li><li><strong>작성일</strong>: 2026-11-26</li><li><strong>목적</strong>: 금융소비자 피해(주식 리딩방·공모주·비상장주식·가짜 MTS 사칭 입금 유도 등)를 예방하기 위해, 현재 운영 중인 사칭 사이트 탐지 방식의 한계를 점검하고 <strong>더 빠르고 정확하며 담당자 업무 부담을 줄일 수 있는 개선 대안</strong>을 비교·검토하기 위함.</li></ul>
+<blockquote><strong>1분 핵심 요약</strong><br>1. <strong>현재 방식의 한계</strong>: 사칭 주소를 추측해 305만 개를 일일이 확인(1회 8~9시간 소요)하지만 <strong>99.989%가 존재하지 않는 빈 주소</strong>이며, 최근 피해가 집중되는 <strong>SNS 광고(페이스북·인스타)·네이버 카페·주소명이 무관한 사칭 사이트</strong>는 구조적으로 잡지 못합니다.<br>2. <strong>개선 방향</strong>: &quot;빈 주소를 추측해 두드리는 방식&quot;에서 <strong>&quot;새로 개설·광고·복제되는 사칭 흔적만 골라 실시간 포착하고, AI가 화면을 직접 보고 판별해 신고서 초안까지 만들어주는 방식&quot;</strong>으로 전환하는 것을 제안합니다.<br>3. <strong>추천 추진안</strong>: 예산·타부서 협조 여건에 따라 4가지 시나리오를 비교했으며, 우선 <strong>추가 비용 0원으로 즉시 개선(시나리오 1)</strong>을 적용한 뒤 <strong>월 수만~수십만 원 수준의 고효율 자동화(시나리오 2)</strong>로 확장하는 단계적 추진을 권장합니다.</blockquote>
+<hr>
+<h2 id="목차">목차</h2>
+<ol><li><a href="#1-현재-탐지-방식의-문제점-소비자보호-관점">현재 탐지 방식의 문제점 (소비자보호 관점)</a></li><li><a href="#2-사칭-유형별-사각지대-한눈에-보기">사칭 유형별 사각지대 한눈에 보기</a></li><li><a href="#3-대안-비교-기준-6가지-핵심-관점">대안 비교 기준 (6가지 핵심 관점)</a></li><li><a href="#4-개선-대안-9가지-상세-설명-쉬운-원리장단점">개선 대안 9가지 상세 설명 (쉬운 원리·장단점)</a></li><li><a href="#5-대안별-한눈에-비교표">대안별 한눈에 비교표</a></li><li><a href="#6-금융소비자보호팀-선택-시나리오-4가지-조합안">금융소비자보호팀 선택 시나리오 (4가지 조합안)</a></li><li><a href="#7-유관부서정보보호it준법감시-협의-시-예상-질의응답">유관부서(정보보호·IT·준법감시) 협의 시 예상 질의응답</a></li><li><a href="#8-내부-협의-의사결정-체크리스트">내부 협의 의사결정 체크리스트</a></li></ol>
+<hr>
+<h2 id="1-현재-탐지-방식의-문제점-소비자보호-관점">1. 현재 탐지 방식의 문제점 (소비자보호 관점)</h2>
+<p>현재 시스템은 <code>shinyoung.com</code>의 철자를 살짝 바꾼 주소를 대량으로 만들어 접속해보는 방식(자동 추측 방식)과 포털 검색 방식을 함께 쓰고 있습니다. 그러나 2026년 11월 24일 최신 점검 결과, 실제 고객 피해를 막는 데 다음과 같은 한계가 확인되었습니다.</p>
+<table><thead><tr><th>구분</th><th>현재 실측 현황 (<code>2026-11-24</code> 기준)</th><th>소비자보호·업무상 문제점</th></tr></thead><tbody>
+<tr><td><strong>과도한 헛걸음 (효율 저하)</strong></td><td>주소 <strong>305만 건</strong> 점검 → <strong>305만 건(99.989%)이 미등록 빈 주소</strong></td><td>1회 전체 점검에 <strong>8~9시간</strong> 소요(결과 파일 422MB). 주 1회 이상 돌리기 어려워 신규 사칭 대응이 늦어짐</td></tr>
+<tr><td><strong>담당자 수동 확인 피로</strong></td><td>확인 필요 항목 다수 발생 (탐지회피 의심 38건, 기타 226건)</td><td><code>신영그룹</code>, <code>신영냉기</code> 등 무관한 정상 기업이나 우연히 비슷한 외국 주소(<code>sunyoung.net</code> 등)를 담당자가 일일이 클릭해 걸러내야 함</td></tr>
+<tr><td><strong>최근 유행 사기 미탐 (사각지대)</strong></td><td>주소에 <code>shinyoung</code>이 들어간 사이트만 점검</td><td><code>vip88.top</code>처럼 <strong>주소에 신영이 전혀 없는 사이트</strong>, <strong>페이스북·인스타 리딩방 광고</strong>를 통해 유입되는 사칭은 원천 탐지 불가</td></tr>
+<tr><td><strong>사기범의 숨바꼭질(탐지 회피)</strong></td><td>점검 시 &quot;신영증권 점검 프로그램&quot;이라는 이름표가 노출됨 + PC 텍스트만 확인</td><td>사기범이 보안 점검 접속을 알아채고 화면을 숨길 수 있음. <strong>스마트폰에서만 열리는 피싱</strong>이나 <strong>로고 이미지만 쓴 사이트</strong>는 놓침</td></tr>
+<tr><td><strong>검색 점검 중단</strong></td><td>2026년 8월 19일 이후 <strong>3개월간 중단 상태</strong></td><td>구글·빙의 로봇 차단(보안문자)에 막혀 검색 기반 탐지가 사실상 작동하지 않음</td></tr>
+</tbody></table>
+<hr>
+<h2 id="2-사칭-유형별-사각지대-한눈에-보기">2. 사칭 유형별 사각지대 한눈에 보기</h2>
+<p>실제 금융소비자 피해가 발생하는 사칭 사이트는 크게 4가지 유형이며, 현재 방식은 이 중 1번 일부만 커버하고 있습니다.</p>
+<table><thead><tr><th>사칭 유형</th><th>실제 사례 / 예시</th><th>현재 방식 탐지 여부</th><th>개선 시 보완 방법</th></tr></thead><tbody>
+<tr><td><strong>① 주소 철자 변형형</strong></td><td><code>shlnyong.com</code>, <code>shinyouncvs.com</code>, <code>신영증권.kr</code></td><td>△ (사전에 넣은 단어만 가능, 8~9시간 소요)</td><td>신규 인증서·신규 도메인 명단 감시로 <strong>수 분 내 자동 포착</strong></td></tr>
+<tr><td><strong>② 주소 무관·SNS 광고 유입형</strong></td><td>페이스북·인스타 &quot;신영증권 임원/리딩방/공모주&quot; 광고 → <code>kr-vip88.xyz</code> 접속</td><td><strong>✕ 탐지 불가</strong></td><td><strong>SNS 광고 보관함·네이버 공식 검색·로고/전화번호 흔적 추적</strong></td></tr>
+<tr><td><strong>③ 공식 홈페이지 통째 복제형</strong></td><td><code>shinyoung.com</code> 화면을 그대로 베껴 가짜 로그인/계좌 안내 페이지 제작</td><td><strong>✕ 주소가 다르면 불가</strong></td><td>공식 홈페이지에 <strong>복제 감지 태그(도난 경보기)</strong> 설치 시 즉시 경보</td></tr>
+<tr><td><strong>④ 스마트폰 전용 숨바꼭질형</strong></td><td>PC로 열면 빈 화면·오류, 고객 스마트폰으로 열면 가짜 MTS/입금 화면 노출</td><td><strong>✕ 탐지 불가</strong></td><td><strong>일반 고객 스마트폰 화면으로 자동 촬영 + AI 판별</strong></td></tr>
+</tbody></table>
+<hr>
+<h2 id="3-대안-비교-기준-6가지-핵심-관점">3. 대안 비교 기준 (6가지 핵심 관점)</h2>
+<p>금융소비자보호팀이 실무적·관리적 관점에서 대안을 판단할 수 있도록 아래 6가지 기준으로 비교합니다.</p>
+<ol><li><strong>고객 피해 예방 효과(커버리지)</strong>: 주소 변형뿐 아니라 SNS 리딩방 광고·모바일 피싱·주소 무관 사칭까지 잡는가?</li><li><strong>탐지 속도</strong>: 사칭 사이트가 생기자마자(실시간~하루 이내) 고객 피해 전에 발견할 수 있는가?</li><li><strong>담당자 업무 경감</strong>: 무관한 사이트를 걸러내고 KISA·호스팅사 신고 자료를 만드는 수작업이 얼마나 줄어드는가?</li><li><strong>소요 예산</strong>: 추가 비용이 0원인지, 소액 운영비(월 수만~수십만 원)인지, 대규모 예산(연 수천만 원)인지?</li><li><strong>보안·규제 부담</strong>: 금융권 망분리·개인정보·외부 서비스 이용규정 위반 소지가 없는가?</li><li><strong>타 부서 협조 필요도</strong>: 금융소비자보호팀(및 개발 지원)만으로 바로 할 수 있는가, 아니면 웹운영팀·정보보호팀·구매팀 협의가 필요한가?</li></ol>
+<hr>
+<h2 id="4-개선-대안-9가지-상세-설명-쉬운-원리장단점">4. 개선 대안 9가지 상세 설명 (쉬운 원리·장단점)</h2>
+<p>각 대안은 서로 경쟁하는 관계가 아니라, <strong>필요한 것만 골라 조합</strong>할 수 있는 블록(기능)입니다.</p>
+<hr>
+<h3 id="대안-a-신규-보안인증서-발급-장부-감시-가장-효율적인-기본기">[대안 A] 신규 보안인증서 발급 장부 감시 (가장 효율적인 기본기)</h3>
+<ul><li><strong>쉬운 원리</strong>: 요즘 사칭 사이트도 인터넷 주소창에 &#x27;안전한 사이트(자물쇠)&#x27; 표시를 띄우기 위해 무료 보안인증서를 발급받습니다. 전 세계에서 발급되는 모든 보안인증서는 투명성 원칙에 따라 공개 장부에 실시간으로 기록됩니다. 이 장부에서 <code>shinyoung</code>과 비슷해 보이는 주소가 새로 올라오는지 자동 감시합니다.</li><li><strong>어떤 사칭을 잡는가</strong>: <code>.com</code>, <code>.xyz</code>, <code>.top</code>, <code>.co.kr</code> 등 전 세계 모든 주소 끝자리와 사전에 없던 새로운 단어 조합(<code>shinyoung-vip2026.top</code> 등)까지 빠짐없이 포착합니다.</li><li><strong>장점</strong>:<ul><li>305만 개의 빈 주소를 9시간 동안 두드릴 필요 없이 <strong>실제 개설된 사이트만 수 초~수 분 내에 포착</strong>합니다.</li><li>완전 무료이며 공개된 합법 데이터입니다.</li></ul></li><li><strong>한계</strong>: 보안인증서 없이 옛날 방식(<code>http://</code>)으로만 여는 사이트나, 주소에 신영과 비슷한 글자가 전혀 없는 사이트는 잡지 못합니다.</li><li><strong>비용 / 타 부서 협조</strong>: <strong>무료</strong> / <strong>타 부서 협조 불필요</strong></li></ul>
+<hr>
+<h3 id="대안-b-전-세계-어제-새로-등록된-주소-일일-명단-대조">[대안 B] 전 세계 &#x27;어제 새로 등록된 주소&#x27; 일일 명단 대조</h3>
+<ul><li><strong>쉬운 원리</strong>: 전 세계에서 어제 하루 동안 새로 등록된 인터넷 주소 명단(하루 약 10~20만 건)만 매일 1번 내려받아, 그중 신영증권과 철자·발음·모양이 비슷한 주소만 수 초 만에 골라냅니다.</li><li><strong>어떤 사칭을 잡는가</strong>: 아직 보안인증서를 안 붙였거나, 사기범이 미리 사두기만 한(개설 준비 중인) 신규 사칭 주소를 조기에 잡습니다.</li><li><strong>장점</strong>: 매주 305만 건을 반복 점검할 필요 없이 <strong>&quot;어제 새로 생긴 주소&quot;</strong>만 검사하므로 속도가 수백 배 빨라집니다.</li><li><strong>한계</strong>: 해외 주소(<code>.com</code>, <code>.xyz</code> 등)는 잘 잡히지만 국내 주소(<code>.kr</code>, <code>.co.kr</code>)는 명단에서 빠지는 경우가 있어, 국내 주소만 기존 추측 방식을 소규모(수천 건)로 가볍게 병행해야 합니다.</li><li><strong>비용 / 타 부서 협조</strong>: <strong>무료 ~ 월 소액</strong> / <strong>타 부서 협조 불필요</strong></li></ul>
+<hr>
+<h3 id="대안-c-네이버구글-공식-검색-창구-전환-중단된-검색-복구">[대안 C] 네이버·구글 공식 검색 창구 전환 (중단된 검색 복구)</h3>
+<ul><li><strong>쉬운 원리</strong>: 현재처럼 로봇이 검색 화면을 긁어오다가 차단되는 방식 대신, 네이버와 구글이 공식적으로 제공하는 검색 연동 창구(공식 API)를 통해 매일 자동 검색합니다. 특히 국내 고객 피해가 많은 <strong>네이버 블로그·카페·웹문서</strong>에서 <code>&quot;신영증권&quot; + &quot;리딩방/공모주/비상장/입금/VIP&quot;</code> 등을 검색해 본문에 숨어있는 사칭 링크를 추출합니다.</li><li><strong>어떤 사칭을 잡는가</strong>: 주소명이 신영증권과 달라도 네이버 카페·블로그·구글 검색을 통해 고객을 유인하는 사칭 사이트 및 홍보글.</li><li><strong>장점</strong>: <strong>로봇 차단(보안문자) 문제가 100% 사라지고</strong> 합법적·안정적으로 매일 자동 운영됩니다. 네이버 공식 창구는 하루 25,000건까지 무료입니다.</li><li><strong>한계</strong>: 검색에 안 걸리고 문자·카카오톡·SNS 유료 광고로만 퍼지는 폐쇄형 사칭은 잡지 못합니다.</li><li><strong>비용 / 타 부서 협조</strong>: <strong>무료</strong> / <strong>타 부서 협조 불필요</strong> (무료 계정 발급만 필요)</li></ul>
+<hr>
+<h3 id="대안-d-신영증권-로고전화번호-등-화면-흔적-역추적">[대안 D] 신영증권 로고·전화번호 등 &#x27;화면 흔적&#x27; 역추적</h3>
+<ul><li><strong>쉬운 원리</strong>: 사기범이 <code>kr-stock88.xyz</code>처럼 신영증권과 전혀 무관한 주소를 쓰더라도, 사이트 내부에는 신영증권의 <strong>작은 로고 아이콘(브라우저 탭 아이콘)</strong>, <strong>고객센터 번호(<code>1588-8588</code>)</strong>, <strong>본사 주소·사업자번호</strong> 등을 그대로 복사해 넣는 경우가 많습니다. 전 세계 웹사이트를 수집해 두는 전문 검색 서비스에서 이 흔적이 발견된 비공식 사이트를 역으로 찾아냅니다.</li><li><strong>어떤 사칭을 잡는가</strong>: <strong>주소에 &#x27;신영&#x27;이 전혀 없는 복제 사이트</strong>, 무료 웹호스팅이나 해킹된 남의 홈페이지 안에 숨겨둔 사칭 페이지.</li><li><strong>장점</strong>: 기존 방식으로는 원천적으로 못 잡던 &#x27;주소 무관 사칭&#x27;을 정밀하게 찾아내며, 신영증권 고유 로고 아이콘이 일치하는 경우 사칭일 확률이 매우 높습니다.</li><li><strong>한계</strong>: 해외 전문 웹 수집 서비스에 등록된 이후에 검색되므로 약간의 시차가 있을 수 있으며, 조회량을 늘릴 경우 월 소액 구독료가 발생할 수 있습니다.</li><li><strong>비용 / 타 부서 협조</strong>: <strong>무료 체험 ~ 월 7만~25만 원 수준</strong> / <strong>타 부서 협조 불필요</strong></li></ul>
+<hr>
+<h3 id="대안-e-페이스북인스타그램-유료-광고-감시-국내-피해-직격-차단">[대안 E] 페이스북·인스타그램 유료 광고 감시 (국내 피해 직격 차단 ★)</h3>
+<ul><li><strong>쉬운 원리</strong>: 최근 국내 증권사 사칭 피해(유명 임원·애널리스트 사칭, 무료 주식 리딩방, 공모주 청약 사기)의 <strong>가장 큰 유입 경로는 페이스북·인스타그램 스폰서 광고</strong>입니다. 메타(페이스북·인스타 운영사)가 공식 제공하는 무료 <strong>&#x27;광고 라이브러리&#x27;</strong>에서 <code>&quot;신영증권&quot;</code>, <code>&quot;신영&quot;</code>, 주요 임원·애널리스트 이름이 들어간 광고를 매일 자동 수집하고, 광고를 눌렀을 때 이동하는 사칭 주소·카카오톡·가짜 앱 설치 링크까지 추적합니다.</li><li><strong>어떤 사칭을 잡는가</strong>: 단순 도메인 등록이 아니라 <strong>지금 당장 광고비를 써서 고객을 속이고 있는 활성 사기 캠페인</strong>.</li><li><strong>장점</strong>: <strong>실제 금융소비자 피해 예방 효과가 가장 직접적</strong>입니다. 메타가 공식 개방한 무료 정보여서 합법적입니다.</li><li><strong>한계</strong>: 공식 연동 권한을 받기 위해 계정 인증 절차(약 1~2주)가 필요하며, 광고 문구 대신 이미지 그림 안에만 글자를 넣은 일부 광고는 추가 확인이 필요할 수 있습니다.</li><li><strong>비용 / 타 부서 협조</strong>: <strong>무료</strong> / <strong>홍보팀 또는 담당자 계정 인증 협조</strong></li></ul>
+<hr>
+<h3 id="대안-f-공식-홈페이지-복제-방지-감지-태그-도난-경보기">[대안 F] 공식 홈페이지 &#x27;복제 방지 감지 태그&#x27; (도난 경보기)</h3>
+<ul><li><strong>쉬운 원리</strong>: 사기범이 신영증권 공식 홈페이지(<code>shinyoung.com</code>)를 통째로 복사해 가짜 사이트를 만들 때, 공식 홈페이지에 눈에 보이지 않는 작은 <strong>&#x27;도난 경보기(감지 태그)&#x27;</strong>를 심어두는 방식입니다. 사기범이 복제한 가짜 사이트를 자기 서버에 올려 테스트로 열어보는 순간, 우리 쪽으로 <strong>&quot;알 수 없는 주소에서 신영증권 화면이 열렸다&quot;</strong>는 알림이 자동으로 날아옵니다.</li><li><strong>어떤 사칭을 잡는가</strong>: 주소가 무엇이든(<code>abc123.top</code>이든 숫자 주소든) 공식 홈페이지를 베껴 만든 모든 사칭 사이트.</li><li><strong>장점</strong>:<ul><li><strong>고객에게 배포되기 전(테스트 단계)에 사전 포착</strong>할 수 있는 가장 창의적이고 강력한 방법입니다.</li><li>오탐(엉뚱한 사이트 알림)이 거의 0%이며, 추가 비용도 들지 않습니다.</li></ul></li><li><strong>한계</strong>:<ul><li><strong>공식 홈페이지를 관리하는 웹운영팀/IT팀과의 협의 및 반영 절차</strong>가 반드시 필요합니다.</li><li>공식 홈페이지를 베끼지 않고 사기범이 따로 만든 단순 리딩방 화면에는 작동하지 않으므로 다른 대안과 함께 써야 합니다.</li></ul></li><li><strong>비용 / 타 부서 협조</strong>: <strong>무료(내부 반영)</strong> / <strong>공식 웹운영팀·IT팀 협조 필수</strong></li></ul>
+<hr>
+<h3 id="대안-g-적발된-사기-조직의-형제-사이트-연쇄-추적">[대안 G] 적발된 사기 조직의 &#x27;형제 사이트&#x27; 연쇄 추적</h3>
+<ul><li><strong>쉬운 원리</strong>: 이미 적발된 사칭 사이트 10개나 앞으로 잡힐 사칭 사이트는 같은 사기 조직이 여러 개를 동시에 운영하는 경우가 많습니다. 사칭 사이트 1개가 잡히면 그 사이트가 쓰는 <strong>서버 위치, 제작 틀(예: 과거 적발된 <code>A-InvestPRO</code> 화면), 연결된 카카오톡/텔레그램 대화방</strong>이 같은 &#x27;형제 사칭 사이트&#x27;를 자동으로 연쇄 추적합니다.</li><li><strong>어떤 사칭을 잡는가</strong>: 사기 조직이 기존 사이트가 차단될 때를 대비해 미리 만들어 둔 예비·쌍둥이 사칭 사이트.</li><li><strong>장점</strong>: 하나씩 쫓아다니는 대응에서 벗어나 <strong>사기 조직의 묶음 사이트를 한꺼번에 차단</strong>할 수 있습니다.</li><li><strong>한계</strong>: 사기범이 서버 위치를 숨기는 해외 중계 서비스(Cloudflare 등)를 쓰면 일부 추적이 제한될 수 있으며, 자동 조회량을 늘릴 경우 외부 조회 서비스 비용이 들 수 있습니다.</li><li><strong>비용 / 타 부서 협조</strong>: <strong>무료 체험 ~ 월 15만 원+</strong> / <strong>정보보호팀·보안관제 연계 시 효과 극대화</strong></li></ul>
+<hr>
+<h3 id="대안-h-일반-고객스마트폰-화면-자동-촬영-ai-자동-판별-및-신고서-초안-생성">[대안 H] 일반 고객(스마트폰) 화면 자동 촬영 + AI 자동 판별 및 신고서 초안 생성 ★</h3>
+<ul><li><strong>쉬운 원리</strong>: 위 대안(A~G)을 통해 하루에 실제 확인해야 할 후보가 <strong>수 건~수십 건</strong>으로 대폭 줄어들면, 그 소수의 사이트에 정밀 확인을 집중합니다.</li></ul>
+<p>  1. <strong>일반 고객처럼 접속해 촬영</strong>: &quot;신영증권 점검 프로그램&quot;이라는 이름표를 떼고, <strong>일반 한국 고객의 스마트폰과 PC 화면</strong>으로 접속해 화면 사진을 자동 촬영합니다. (스마트폰에서만 열리는 숨바꼭질 피싱도 포착)   2. <strong>AI 자동 판별 &amp; 위험도 점수(0~100점)</strong>: AI가 촬영된 화면 사진과 사이트 개설일(예: 2일 전 신규 개설)을 함께 보고 <strong>&quot;신영증권 로고 도용 + 가짜 로그인/입금 계좌 요구 → 위험도 92점&quot;</strong> 또는 <strong>&quot;동명 정상 기업(신영냉기) → 무관&quot;</strong>을 한글 2~3줄 근거와 함께 자동 분류합니다.   3. <strong>신고서 초안 자동 묶음</strong>: 고위험 사이트는 <strong>화면 사진 + 사이트 등록 정보 + KISA(118)·해외 등록기관 신고서 초안</strong>을 폴더 1개로 자동 정리해 담당자에게 전달합니다.</p>
+<ul><li><strong>장점</strong>:<ul><li><strong>금융소비자보호팀 담당자의 수동 검토·신고 준비 업무를 90% 이상 절감</strong>합니다. (리포트에서 화면 사진과 AI 요약을 보고 바로 판단 가능)</li><li>로고 이미지만 쓴 사칭, 스마트폰 전용 사칭, 동명 정상 기업 구분을 모두 해결합니다.</li></ul></li><li><strong>한계 및 보안 대응</strong>:<ul><li>외부 AI 서비스(예: 구글 Gemini 등)를 쓰려면 정보보호팀의 보안 검토가 필요할 수 있습니다. (단, 사내·고객 정보는 전혀 보내지 않고 외부 공개 사칭 사이트 화면 사진만 보냅니다.)</li><li>만약 외부 AI 사용이 사내 규정상 어렵다면, <strong>사내 PC/서버 안에서만 돌아가는 자체 무료 AI(문자 인식 + 로고 이미지 비교)</strong>로 대체할 수 있습니다.</li></ul></li><li><strong>비용 / 타 부서 협조</strong>: <strong>외부 AI 시 월 1만~4만 원 / 자체 무료 AI 시 0원</strong> / <strong>외부 AI 사용 시 정보보호팀 사전 협의 필요</strong></li></ul>
+<hr>
+<h3 id="대안-i-외부-전문-보안업체브랜드-보호-서비스-연간-위탁-도입">[대안 I] 외부 전문 보안업체(브랜드 보호 서비스) 연간 위탁 도입</h3>
+<ul><li><strong>쉬운 원리</strong>: 국내외 전문 보안업체(글로벌 브랜드 보호 서비스 또는 국내 보안관제사 부가서비스)와 연간 계약을 맺고, 사칭 사이트 탐지부터 <strong>해외 도메인 등록기관·호스팅사 대상 차단 신고 대행</strong>까지 일괄 위탁합니다.</li><li><strong>장점</strong>: 내부 개발·유지보수 부담이 거의 없고, 해외 기관에 영문으로 차단 요청·추적하는 실무까지 맡길 수 있습니다.</li><li><strong>한계</strong>:<ul><li><strong>연간 수천만 원~1억 원 이상의 높은 예산</strong>과 구매·입찰·보안성 심의 절차가 필요합니다.</li><li>해외 대형 업체는 <strong>네이버 카페·한글 오타·국내 주식 리딩방·카카오톡 유도</strong> 등 한국 특화 금융사기 탐지력이 약한 경우가 많아 사전 검증이 필수입니다.</li></ul></li><li><strong>비용 / 타 부서 협조</strong>: <strong>연 수천만 원 이상</strong> / <strong>예산·구매·정보보호팀 협의 필수</strong></li></ul>
+<hr>
+<h2 id="5-대안별-한눈에-비교표">5. 대안별 한눈에 비교표</h2>
+<table><thead><tr><th>대안</th><th>주소 변형 탐지</th><th>SNS·주소무관 사칭 탐지</th><th>탐지 속도</th><th>담당자 업무 절감</th><th>예상 비용 (월)</th><th>보안·규정 리스크</th><th>타 부서 협조</th></tr></thead><tbody>
+<tr><td><strong>(현재) 추측 + 검색</strong></td><td>보통 (9시간)</td><td><strong>불가</strong></td><td>주 1회</td><td>낮음 (수동↑)</td><td>무료</td><td><strong>있음 (검색차단)</strong></td><td>없음</td></tr>
+<tr><td><strong>A. 신규 인증서 감시</strong></td><td><strong>매우 우수</strong></td><td>낮음</td><td><strong>실시간~일 1회</strong></td><td><strong>매우 우수</strong></td><td>무료</td><td>없음</td><td>없음</td></tr>
+<tr><td><strong>B. 신규 주소 일일 명단</strong></td><td><strong>우수 (해외)</strong></td><td>낮음</td><td>일 1회 (수 초)</td><td><strong>매우 우수</strong></td><td>무료~소액</td><td>없음</td><td>없음</td></tr>
+<tr><td><strong>C. 네이버·구글 공식 검색</strong></td><td>보통</td><td><strong>우수 (네이버)</strong></td><td>일 1회</td><td>보통</td><td>무료</td><td>없음</td><td>없음</td></tr>
+<tr><td><strong>D. 로고·번호 흔적 추적</strong></td><td>보통</td><td><strong>매우 우수</strong></td><td>일 1회</td><td>우수</td><td>무료~25만 원</td><td>없음</td><td>없음</td></tr>
+<tr><td><strong>E. 페북·인스타 광고 감시</strong></td><td>해당없음</td><td><strong>매우 우수 (리딩방)</strong></td><td>일 1회</td><td><strong>우수 (실피해)</strong></td><td>무료</td><td>없음</td><td>낮음 (계정인증)</td></tr>
+<tr><td><strong>F. 공식 사이트 감지 태그</strong></td><td><strong>최상 (복제)</strong></td><td><strong>최상 (복제)</strong></td><td><strong>실시간 (사전)</strong></td><td><strong>최상 (오탐~0%)</strong></td><td>무료</td><td>낮음 (사전검토)</td><td><strong>높음 (웹운영팀)</strong></td></tr>
+<tr><td><strong>G. 사기 조직 연쇄 추적</strong></td><td>우수</td><td><strong>우수 (형제)</strong></td><td>적발 시 즉시</td><td>우수</td><td>무료~15만 원+</td><td>없음</td><td>낮음~보통</td></tr>
+<tr><td><strong>H. 스마트폰 촬영+AI 판별</strong></td><td>(검증 기능)</td><td><strong>최상 (숨김·이미지)</strong></td><td>일 1회/즉시</td><td><strong>최상 (90%↓)</strong></td><td>무료~4만 원</td><td>낮음 (보안협의)</td><td>낮음 (정보보호팀)</td></tr>
+<tr><td><strong>I. 외부 전문업체 위탁</strong></td><td>우수</td><td>보통 (국내 보완필요)</td><td><strong>24시간 상시</strong></td><td><strong>최상 (차단대행)</strong></td><td><strong>연 수천만 원+</strong></td><td>낮음 (계약)</td><td><strong>높음 (예산·구매)</strong></td></tr>
+</tbody></table>
+<hr>
+<h2 id="6-금융소비자보호팀-선택-시나리오-4가지-조합안">6. 금융소비자보호팀 선택 시나리오 (4가지 조합안)</h2>
+<p>개별 기술을 일일이 고르기보다, <strong>예산·일정·타 부서 협조 여건</strong>에 맞춰 아래 4가지 패키지 중 하나를 선택하실 수 있습니다.</p>
+<h3 id="시나리오-1-무비용-즉시-개선안-예산-0원-타-부서-협조-불필요">시나리오 1: 무비용 즉시 개선안 (예산 0원 · 타 부서 협조 불필요)</h3>
+<ul><li><strong>구성</strong>: <code>A(신규 인증서 감시)</code> + <code>B(신규 주소 일일 명단)</code> + <code>C(네이버 공식 검색)</code> + <code>국내(.kr) 핵심만 가볍게 점검</code> + <code>스마트폰 화면 자동 촬영(로컬 무료)</code></li><li><strong>기대 효과</strong>: <strong>추가 예산 0원, 타 부서 협의 없이 1~2주 내 즉시 적용</strong>하여 9시간 점검을 수 분으로 줄이고, 3개월간 중단된 검색 탐지를 복구하며, 스마트폰 전용 숨바꼭질 피싱도 포착합니다.</li><li><strong>추천 대상</strong>: 별도 예산 품의나 보안 심의 없이 <strong>가장 빠르고 안전하게 현행 문제를 해결</strong>하고자 할 때.</li></ul>
+<h3 id="시나리오-2-고효율-밸런스안-가장-추천하는-실무형">시나리오 2: 고효율 밸런스안 (가장 추천하는 실무형 ★)</h3>
+<ul><li><strong>구성</strong>: <strong>시나리오 1</strong> + <code>E(페북·인스타 유료 광고 감시)</code> + <code>D(로고·전화번호 흔적 추적)</code> + <code>H(AI 자동 판별·위험도 점수·KISA 신고서 초안 자동 생성)</code></li><li><strong>기대 효과</strong>: <strong>월 수만~수십만 원 이하의 적은 비용</strong>으로 실제 고객 피해가 집중되는 <strong>SNS 리딩방·공모주 사칭 광고</strong>와 <strong>주소 무관 사칭</strong>까지 포착하고, 담당자가 일일이 사이트를 열어보고 신고서를 쓰는 시간을 <strong>90% 이상 절감</strong>합니다.</li><li><strong>추천 대상</strong>: 비용 대비 소비자 보호 효과를 극대화하고, <strong>금융소비자보호팀의 반복 수작업을 획기적으로 줄이고자</strong> 할 때.</li></ul>
+<h3 id="시나리오-3-전사-협업-선제-방어안-최고-수준-자체-체계">시나리오 3: 전사 협업 선제 방어안 (최고 수준 자체 체계)</h3>
+<ul><li><strong>구성</strong>: <strong>시나리오 2</strong> + <code>F(공식 홈페이지 복제 감지 태그)</code> + <code>A(실시간 24시간 감시 서버)</code> + <code>G(사기 조직 형제 사이트 연쇄 추적)</code> + <code>메신저/이메일 즉시 경보</code></li><li><strong>기대 효과</strong>: 사칭 사이트가 <strong>고객에게 공개되기 전 테스트 단계에서 사전 차단</strong>하고, 사기 조직의 묶음 사이트를 일망타진하는 최고 수준의 자체 방어 체계를 구축합니다.</li><li><strong>추천 대상</strong>: 웹운영팀·IT인프라팀·정보보호팀과의 전사 협업 및 소형 상시 서버 확보가 가능할 때.</li></ul>
+<h3 id="시나리오-4-외부-전문업체-위탁-혼합안-신고차단-실무까지-외주화">시나리오 4: 외부 전문업체 위탁 / 혼합안 (신고·차단 실무까지 외주화)</h3>
+<ul><li><strong>구성</strong>: <code>I(외부 브랜드 보호 전문업체 계약)</code> 단독 도입, 또는 외부 업체(글로벌 탐지 + 해외 차단 대행)에 국내 특화 기능(<code>C. 네이버</code> + <code>E. 페북·인스타 광고</code>)만 가볍게 보완.</li><li><strong>기대 효과</strong>: 내부 시스템 관리 부담이 없으며, 탐지 이후 <strong>해외 등록기관·호스팅사 차단 요청 실무까지 외부 전문가가 대행</strong>합니다.</li><li><strong>추천 대상</strong>: 연간 수천만 원대 예산 확보가 가능하고, 차단 신고 실무 인력 부담 자체를 외부에 위탁하는 것이 최우선일 때.</li></ul>
+<h3 id="4개-시나리오-한눈에-비교">4개 시나리오 한눈에 비교</h3>
+<table><thead><tr><th>비교 항목</th><th>시나리오 1 (무비용 즉시)</th><th>시나리오 2 (밸런스 추천 ★)</th><th>시나리오 3 (전사 선제 방어)</th><th>시나리오 4 (외부 위탁/혼합)</th></tr></thead><tbody>
+<tr><td><strong>추가 연간 예산</strong></td><td><strong>0원</strong></td><td>연 수십~수백만 원</td><td>연 수백만 원 + 소형 서버</td><td>연 수천만 원 ~ 1억 원+</td></tr>
+<tr><td><strong>적용 소요 기간</strong></td><td><strong>1~2주</strong></td><td>3~4주</td><td>6~8주 (협업 포함)</td><td>2~4개월 (업체 선정·계약)</td></tr>
+<tr><td><strong>SNS 리딩방·주소무관 탐지</strong></td><td>제한적 (네이버 중심)</td><td><strong>우수 (페북·인스타·로고)</strong></td><td><strong>최상 (+복제 경보·연쇄)</strong></td><td>우수 (국내 특화 보완 시)</td></tr>
+<tr><td><strong>담당자 확인·신고 업무량</strong></td><td>보통 (화면 보고 수동 확인)</td><td><strong>크게 감소 (AI판별+신고서)</strong></td><td><strong>매우 적음 (실시간 경보)</strong></td><td><strong>최소 (차단 신고 대행)</strong></td></tr>
+<tr><td><strong>타 부서 협조·심의 부담</strong></td><td><strong>없음</strong></td><td>낮음 (정보보호팀 간단 확인)</td><td>보통~높음 (웹운영·IT·보안)</td><td>높음 (예산·구매·보안심의)</td></tr>
+</tbody></table>
+<blockquote><strong>권장 추진 전략</strong>: 처음부터 대규모 예산이나 다부서 협업이 필요한 안 3·4로 바로 가기보다, <strong>1단계로 시나리오 1(0원)을 즉시 적용해 효과를 확인한 뒤, 유관부서 협의를 거쳐 시나리오 2 → 3으로 단계적 확장</strong>하는 것이 가장 안전하고 설득력이 높습니다.</blockquote>
+<hr>
+<h2 id="7-유관부서정보보호it준법감시-협의-시-예상-질의응답">7. 유관부서(정보보호·IT·준법감시) 협의 시 예상 질의응답</h2>
+<p>내부 협의 과정에서 정보보호팀·IT팀·준법감시팀 등이 질문할 수 있는 핵심 사항과 답변 요지입니다.</p>
+<ol><li><strong>Q. AI 화면 판별(대안 H)을 쓰면 고객 정보나 내부 기밀이 외부로 나갈 위험은 없나요?</strong><br><strong>A.</strong> 전혀 없습니다. AI에 보내는 것은 <strong>이미 외부 인터넷에 공개된 사칭 의심 사이트의 화면 사진</strong>뿐이며, 신영증권 고객 정보나 사내 자료는 일체 포함되지 않습니다. 그럼에도 사내 규정상 외부 AI 연동이 불가하다면 <strong>외부 통신 없이 사내에서만 작동하는 무료 AI(문자 인식 + 로고 비교)</strong>로 대체할 수 있습니다.</li><li><strong>Q. 네이버·메타(페이스북·인스타) 데이터 수집이 법이나 이용규정에 위반되지 않나요?</strong><br><strong>A.</strong> 위반되지 않습니다. 기존 검색 자동 수집은 로봇 차단에 걸리는 비공식 방식이었으나, 제안된 <strong>인증서 공개 장부·네이버 공식 검색 창구·메타 공식 광고 라이브러리</strong>는 모두 각 기관이 합법적 활용을 위해 공식 개방한 경로입니다.</li><li><strong>Q. 공식 홈페이지에 복제 감지 태그(대안 F)를 넣으면 홈페이지가 느려지거나 고객 개인정보를 수집하게 되나요?</strong><br><strong>A.</strong> 아니요. 정상 고객이 <code>shinyoung.com</code>에 접속할 때는 아무 정보도 수집하지 않으며, 오직 <strong>공식 주소가 아닌 엉뚱한 주소에서 우리 화면이 열렸을 때 그 사칭 주소 이름만 기록</strong>하므로 고객 개인정보 이슈나 속도 저하가 없습니다.</li><li><strong>Q. 사칭 의심 사이트에 자동으로 접속해 화면을 찍을 때 사내 PC가 악성코드에 감염될 위험은 없나요?</strong><br><strong>A.</strong> 사내 업무망과 분리된 격리 환경(파일 다운로드 자동 차단·읽기 전용 환경)에서만 화면을 촬영하도록 구성하여 감염 위험을 차단합니다.</li><li><strong>Q. 사칭 사이트가 발견되면 시스템이 자동으로 차단 신고까지 보내나요?</strong><br><strong>A.</strong> 아닙니다. 오신고(정상 기업 신고) 위험을 막기 위해 <strong>최종 신고 결정은 현행처럼 금융소비자보호팀 담당자가 확인 후 진행</strong>합니다. 대신 시스템이 화면 사진·등록정보·KISA 및 해외 기관 신고서 초안을 미리 묶어두어 담당자의 신고 처리 시간을 수 시간에서 수 분으로 줄여줍니다.</li></ol>
+<hr>
+<h2 id="8-내부-협의-의사결정-체크리스트">8. 내부 협의 의사결정 체크리스트</h2>
+<p>금융소비자보호팀 내부 회의 및 유관부서 협의 시 아래 6가지 항목을 정해주시면 바로 상세 실행 계획과 적용에 들어갈 수 있습니다.</p>
+<table><thead><tr><th>No</th><th>결정이 필요한 사항</th><th>선택지</th><th>주관 / 협조 부서</th><th>결정</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>도입 시나리오 선택</strong></td><td><code>[ ] 시나리오 1 (무비용 즉시)</code> / <code>[ ] 시나리오 2 (밸런스 추천)</code> / <code>[ ] 시나리오 3 (전사 협업)</code> / <code>[ ] 시나리오 4 (외부 위탁)</code></td><td>금융소비자보호팀</td><td></td></tr>
+<tr><td>2</td><td><strong>AI 화면 판별 방식</strong></td><td><code>[ ] 외부 AI 사용 (월 1~4만 원, 최고 정확도)</code> / <code>[ ] 사내 무료 AI 사용 (외부 통신 없음)</code> / <code>[ ] AI 미사용 (화면 사진만 제공)</code></td><td>정보보호팀 협의</td><td></td></tr>
+<tr><td>3</td><td><strong>SNS 광고 감시 (페북·인스타)</strong></td><td><code>[ ] 도입 추진 (리딩방·공모주 광고 포착)</code> / <code>[ ] 보류</code></td><td>금융소비자보호팀 / 홍보팀</td><td></td></tr>
+<tr><td>4</td><td><strong>공식 사이트 복제 감지 태그</strong></td><td><code>[ ] 웹운영팀과 협의 추진</code> / <code>[ ] 공식 사이트 변경 제외 (외부 감시만 운영)</code></td><td>웹운영팀 협의</td><td></td></tr>
+<tr><td>5</td><td><strong>점검 주기 및 운영 환경</strong></td><td><code>[ ] 현재처럼 담당자 PC에서 일 1회 실행</code> / <code>[ ] 별도 인터넷망 소형 서버로 24시간 실시간 감시</code></td><td>IT인프라팀 협의</td><td></td></tr>
+<tr><td>6</td><td><strong>알림 및 결과물 형태</strong></td><td><code>[ ] 기존 HTML/엑셀 리포트 (+화면 사진 추가)</code> / <code>[ ] + 이메일·메신저 즉시 알림 및 KISA 신고서 초안 자동 묶음</code></td><td>금융소비자보호팀</td><td></td></tr>
+</tbody></table>
+</body></html>
