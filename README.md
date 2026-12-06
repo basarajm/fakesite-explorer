@@ -84,6 +84,7 @@ python src/nrd_scan.py --feed-file path/to/nrd.zip        # 로컬 NRD 파일 �
 python src/urlscan_hunt.py --size 50                      # urlscan.io 공개 색인 헌팅
 python src/verify_suspects.py --workers 6                 # 최신 후보 일괄 정밀 검증
 python src/verify_suspects.py --domains example.com ...   # 특정 도메인 수동 정밀 검증
+python src/verify_suspects.py --all-listed --max-candidates 3000   # 리포트 목록의 등록 도메인 전체 재검증
 python src/report.py                                      # 최신 결과 파일 병합 리포트 재생성
 ```
 
@@ -96,7 +97,7 @@ python src/domain_scan.py --blacklist-only
 # 접미사/TLD 사전을 넓혀 후보가 크게 늘었을 때, 새로 추가된 후보만 증분 확인
 python src/domain_scan.py --only-new
 
-# 브루트포스 전체 스캔 (기본 설정 기준 약 342만 개 후보, 약 9~10시간 소요)
+# 브루트포스 전체 스캔 (기본 설정 기준 약 363만 개 후보, 약 10~11시간 소요)
 python src/domain_scan.py --workers 20
 
 # 검색엔진 스캔 (CAPTCHA 주의, 저빈도 실행)
@@ -129,8 +130,10 @@ PC·모바일 화면 썸네일(클릭 시 확대), 도메인 개설일, 한글 �
 
 전 세계 공개 CA(Let's Encrypt, ZeroSSL, Cloudflare 등)가 HTTPS 인증서를 발급할 때 자동 기록되는
 Certificate Transparency 공개 장부(`crt.sh`)에서 신영증권 브랜드 표기(`%shinyoung%`, `%shinyeong%`,
-`%sinyeong%`, `%sinyoung%`, `%shinyong%`, `%shlnyong%`, `%shlnyoung%`, `%shinyoun%`, 한글 punycode `%xn--9i1b86k%`)를
-조회한다. 미등록 도메인에 대한 불필요한 DNS 질의가 0건이며, 사전(dictionary)에 없는 신조어·모든 TLD·서브도메인까지 포착한다.
+`%sinyeong%`, `%sinyoung%`, `%shinyong%`, `%shlnyong%`, `%shlnyoung%`, `%shinyoun%` 등)를 조회한다.
+2026-12-04에 나머지 로마자 표기(`%shinyung%`, `%sinyong%` 등)와 오타(`%shinyoug%`, `%shinnyoung%`), 한글 도메인 punycode
+(`신영증권`=`xn--zf0bl81bxicv3e`, `신영`·`신영투자`=`xn--zv4b80d…`, `신영금융`, `신영자산운용`)를 더해 23개로 늘렸다. 기존에 쓰던
+`%xn--9i1b86k%`는 신영증권의 punycode가 아니어서 교체했다. 미등록 도메인에 대한 불필요한 DNS 질의가 0건이며, 사전(dictionary)에 없는 신조어·모든 TLD·서브도메인까지 포착한다.
 
 ### 2) 전 세계 신규 등록 도메인(NRD) 일일 대조 (`src/nrd_scan.py`)
 
@@ -142,7 +145,8 @@ Certificate Transparency 공개 장부(`crt.sh`)에서 신영증권 브랜드 �
 
 도메인 이름에 `shinyoung` 계열이 전혀 없는 사칭 사이트라도 페이지 `<title>`이나 본문에 신영증권 흔적을 남기는 경우가 많다.
 `urlscan.io` 공개 검색 API로 `page.title:"신영증권"`, `page.title:"Shinyoung Securities"`, `"1588-8588"`,
-`domain:shinyoung*` 등을 조회하고, 정상 포털·언론·공공기관(`BENIGN_MAJOR_DOMAINS`)을 제외한 비공식 후보를 추출한다.
+`domain:shinyoung*` 등을 조회하고(2026-12-04: `page.title:"SHINYOUNG"`, MTS/HTS 제목, 로마자·유사문자·한글 도메인 접두,
+`"www.shinyoung.com"`을 언급하는 비공식 페이지 등 7개 쿼리 추가, 합계 12개), 정상 포털·언론·공공기관(`BENIGN_MAJOR_DOMAINS`)을 제외한 비공식 후보를 추출한다.
 
 ### 4) 스텔스 PC/모바일 검증 · 위험도 스코어링 · 신고서 패키징 (`src/verify_suspects.py`)
 
@@ -216,7 +220,7 @@ TLD 조합(1b단계)과 우선순위를 갖는 핵심 사전이라는 위상은 
 실험해보고 싶으면 `extended_suffixes`에 먼저 추가하고, 실사례로 여러 차례 확인되면
 `combosquat_suffixes`로 승격하는 흐름을 권장한다.
 
-이렇게 만든 후보(기본 설정 기준 약 3,421,000개, `--only-new`로 이전 스캔 대비 새로 늘어난 부분만
+이렇게 만든 후보(기본 설정 기준 약 3,633,000개, `--only-new`로 이전 스캔 대비 새로 늘어난 부분만
 골라 확인 가능 — 아래 [자주 쓰는 변형 실행](#자주-쓰는-변형-실행) 참고) 각각에 대해:
 
 1. 공용 DNS 리졸버(8.8.8.8, 1.1.1.1)에 직접 A/AAAA 레코드를 질의해 실제 등록 여부 확인 (미등록
@@ -234,7 +238,7 @@ TLD 조합(1b단계)과 우선순위를 갖는 핵심 사전이라는 위상은 
   `.org`, `.info`, `.site`, `.xyz`, `.cc`, `.shop`, `.biz`, `.top`, `.vip`, `.online`, `.store`, `.co`, `.app`. 유사문자 후보도 같은 18개 TLD 전체에 적용. TLD 1개당 후보 약 14만 개)
 - `config/keywords.yaml`의 `combosquat_suffixes`(핵심 접미사, 오타 체이닝까지 전부 적용됨),
   `extended_suffixes`(폭넓은 예상 접미사 — 2026-09-19부터 오타 체이닝에도 함께 쓰임),
-  `compound_suffix_words`(복합 접미사 조합용 부분집합), `romanization_variants`("신영"의 다른 로마자 표기), `combosquat_prefixes`(접두사), `number_suffixes`(숫자 접미사), `tlds`, `extended_tlds`(확장 TLD 대역), `hangul_names`/`hangul_tlds`(한글 도메인), `page_keywords`, `search_queries` —
+  `compound_suffix_words`(복합 접미사 조합용 부분집합), `romanization_variants`("신영"의 다른 로마자 표기), `combosquat_prefixes`(접두사), `number_suffixes`(숫자 접미사), `hyphenated_names`(하이픈 표기 이름), `second_suffixes`(두 번째 접미사), `tlds`, `extended_tlds`(확장 TLD 대역), `hangul_names`/`hangul_tlds`(한글 도메인), `page_keywords`, `search_queries` —
   코드 변경 없이 이 파일만 수정하면 됨. **새로운 사칭 패턴(업종·브랜드명 키워드)을 발견하면 우선
   `extended_suffixes`에 추가하는 걸 권장** — 실제로 여러 차례 사칭 도메인에서 확인된 확신도 높은
   단어만 `combosquat_suffixes`로 승격하면 된다
@@ -333,6 +337,9 @@ CAPTCHA로 막힌 쿼리는 "결과 0건"과 구분해서 `CAPTCHA_BLOCKED` 상�
 | `romanization+typo` / `romanization+lookalike` | (자체 추가 로직) 로마자 표기 변형의 오타 변형 / 유사문자 1곳 치환 | `sinyeon.com`, `slnyeong.com` |
 | `prefix` | (자체 추가 로직, 2026-11-13) 접두사(`combosquat_prefixes`) + 원본·로마자 표기·오타 변형 이름 | `my-shinyoung.com`, `m-shinyoun.kr` |
 | `number` | (자체 추가 로직, 2026-11-27) 원본·로마자 표기 이름 + 숫자(0~99, 연도 등) | `shinyoung1.com`, `sinyeong-2026.xyz` |
+| `hyphenated` / `hyphenated+suffix` / `hyphenated+prefix` | (자체 추가 로직, 2026-12-04) 음절 경계에 하이픈을 넣은 이름(`hyphenated_names` 12개) 단독·접미사·접두사 조합 | `shin-young-securities.com`, `my-sin-yeong.kr` |
+| `reverse_suffix` | (자체 추가 로직, 2026-12-04) 핵심 접미사 단어를 원본·로마자 표기 이름 앞에 붙인 역순 조합 | `securities-shinyoung.com`, `invest-sinyeong.kr` |
+| `double_suffix` | (자체 추가 로직, 2026-12-04) 원본 이름 + 핵심 접미사 + 두 번째 접미사(`second_suffixes` 21개) | `shinyoung-invest-login.com` |
 | `prefix+suffix` | (자체 추가 로직, 2026-11-23) 접두사 + 원본 이름 + 핵심 접미사 | `m-shinyoung-login.com` |
 | `extended_tld` | (자체 추가 로직, 2026-11-23) 확장 TLD 대역(`extended_tlds` 86개)에 원본·로마자 표기·오타 단독, 원본+접미사, 접두사+원본, 유사문자 1곳 치환 | `shinyoung.finance`, `shinyoung-trade.or.kr` |
 | `hangul` | (자체 추가 로직, 2026-11-23) 한글 도메인(`hangul_names` × `hangul_tlds`, punycode 변환) | `신영증권.com`, `신영증권.한국` |
@@ -484,6 +491,15 @@ punycode(`xn--`)로 변환해 조회하고, 리포트에는 원래 글자 형태
 
 이번 확장으로 후보가 약 24만 개 늘어 합계 3,050,591개다.
 
+### ⚠️ 2026-12-04 추가 확장
+
+- 하이픈 표기 이름 12개(`shin-young`, `sin-yeong` 등)를 별도 기준 이름으로 삼아 단독·접미사·접두사 조합
+- 핵심 접미사 단어를 이름 앞에 붙인 역순 조합(`securities-shinyoung.com`)
+- 이름 + 핵심 접미사 + 로그인·고객 응대 단어 21개(`shinyoung-invest-login.com`)
+- 검색엔진 검색어 12개 추가(`신영증권 리딩방`, `신영증권 이벤트`, `신영증권 앱 설치` 등, 합계 18개)
+
+후보가 약 21만 개 늘어 합계 3,633,200개다.
+
 ### ⚠️ 2026-11-27 추가 확장
 
 - 접두사 16개 추가(`cs`, `help`, `event`, `ir`, `pay`, `auth`, `account`, `bank`, `stock`, `invest` 등, 합계 36개)
@@ -558,7 +574,7 @@ forex 등 22개)는 신영증권 업종과 직결되는 확신도 높은 단어�
 |---|---|---|
 | **`python src/run_all.py`** *(v2 권장)* | **매일 1회** | CT 로그·NRD·urlscan·스텔스 검증·화면 촬영·신고서 초안·리포트를 5분 이내 일괄 완료 |
 | `python src/domain_scan.py --blacklist-only` | 매일 (또는 필요 시) | 기적발 도메인 생존 여부만 몇 초 내 재확인 |
-| `python src/domain_scan.py` (v1 전체) | 월 1회 등 저빈도 (선택) | 약 342만 개 후보 확인에 약 9~10시간 소요 (평소엔 v2 일일 실행 + 필요 시 `--only-new` 권장) |
+| `python src/domain_scan.py` (v1 전체) | 월 1회 등 저빈도 (선택) | 약 363만 개 후보 확인에 약 10~11시간 소요 (평소엔 v2 일일 실행 + 필요 시 `--only-new` 권장) |
 | `python src/search_scan.py` | 수동/참고용 | Google/Bing CAPTCHA 차단 이슈 (2차 개선 시 공식 API 전환 예정) |
 
 **기적발 도메인 전용 재확인**: `--blacklist-only`는 전체 후보를 생성하지 않고

@@ -24,7 +24,7 @@
 </style></head>
 <body>
 <h1>브루트포스 후보 도메인 확장 기준</h1>
-<p class="sub">FakeSite Explorer · 기준 도메인 <code>shinyoung.com</code> · 현재 생성 규칙 기준 후보 <b>3,420,554개</b> (2026-11-27)</p>
+<p class="sub">FakeSite Explorer · 기준 도메인 <code>shinyoung.com</code> · 현재 생성 규칙 기준 후보 <b>3,633,200개</b> (2026-12-04)</p>
 
 <div class="lead">
 공식 이름 <code>shinyoung</code> 하나에서 출발해 <b>① 이름을 비틀고, ② 뒤에 말을 붙이고, ③ 도메인 끝(TLD)을 바꾸는</b>
@@ -52,6 +52,12 @@
   <td>모바일·로그인 페이지를 흉내 내는 앞쪽 콤보스쿼팅 (2026-11-13)</td><td class="n">183,258</td></tr>
 <tr><td>접두사 + 접미사<br><code>prefix+suffix</code></td><td>접두사 20개 + 원본 이름 + 핵심 접미사 77개<br><code>m-shinyoung-login.com</code></td>
   <td>앞뒤에 모두 말을 붙이는 로그인·모바일 위장 (2026-11-23)</td><td class="n">109,512</td></tr>
+<tr><td>하이픈 표기 이름<br><code>hyphenated</code> 등</td><td>음절 경계에 하이픈을 넣은 이름 12개 단독·접미사·접두사<br><code>shin-young-securities.com</code>, <code>my-sin-yeong.kr</code></td>
+  <td>공식 영문명을 하이픈으로 나눠 쓰는 사칭 대비 (2026-12-04)</td><td class="n">69,935</td></tr>
+<tr><td>역순 조합<br><code>reverse_suffix</code></td><td>핵심 접미사 단어 + 원본·로마자 표기 이름<br><code>securities-shinyoung.com</code></td>
+  <td>업종어를 앞에 두는 변형 (2026-12-04)</td><td class="n">25,783</td></tr>
+<tr><td>이중 접미사<br><code>double_suffix</code></td><td>원본 이름 + 핵심 접미사 + 로그인·고객 응대 단어 21개<br><code>shinyoung-invest-login.com</code></td>
+  <td>로그인·고객센터 페이지 위장 (2026-12-04)</td><td class="n">116,928</td></tr>
 <tr><td>숫자 접미사<br><code>number</code></td><td>원본·로마자 표기 이름 + 숫자 0~99, 연도 등 × TLD 18개<br><code>shinyoung1.com</code>, <code>sinyeong-2026.xyz</code></td>
   <td>숫자를 붙인 이벤트·지점 사칭 대비 (2026-11-27)</td><td class="n">43,704</td></tr>
 <tr><td>접미사 조합<br><code>dictionary</code>, <code>dictionary+tld</code></td><td>이름 + 핵심 접미사 77개, 구분자 없음/하이픈<br><code>shinyoung-web.com</code>, <code>shinyoungtrading.co.kr</code></td>
@@ -91,5 +97,5 @@
   <li>검토를 마친 무관 도메인은 <code>reviewed_unrelated</code>, 적발 확정 도메인은 <code>blacklist_confirmed</code>로 관리해 재스캔 때 반복 노출되지 않음</li>
 </ul>
 
-<p class="foot">설정 위치: <code>config/keywords.yaml</code>(접미사·TLD), <code>src/domain_scan.py</code>(생성 규칙·치환표), 상세 설명은 <code>README.md</code>. 후보 수는 2026-11-27 기준 생성 규칙(합계 3,420,554개, 규칙별 표는 10-16 스캔 기준)이며 사전·TLD를 바꾸면 달라진다.</p>
+<p class="foot">설정 위치: <code>config/keywords.yaml</code>(접미사·TLD), <code>src/domain_scan.py</code>(생성 규칙·치환표), 상세 설명은 <code>README.md</code>. 후보 수는 2026-12-04 기준 생성 규칙(합계 3,633,200개, 규칙별 표는 10-16 스캔 기준)이며 사전·TLD를 바꾸면 달라진다.</p>
 </body></html>

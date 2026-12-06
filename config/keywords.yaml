@@ -237,6 +237,47 @@ number_suffixes:
   range: [0, 99]
   extra: ["2024", "2025", "2026", "2027", "000", "777", "888", "119", "1004"]
 
+# 2026-12-04: 이름 중간에 하이픈을 넣은 표기(shin-young-securities.com 등). 원본과 로마자 표기
+# 변형의 음절 경계에 하이픈을 넣은 이름을 별도 기준 이름으로 삼아 단독·접미사·접두사 조합을 만든다.
+hyphenated_names:
+  - shin-young
+  - sin-young
+  - shin-yeong
+  - sin-yeong
+  - shin-yung
+  - sin-yung
+  - shin-yong
+  - sin-yong
+  - shin-yeoung
+  - sin-yeoung
+  - shin-yeung
+  - sin-yeung
+
+# 2026-12-04: 이름 + 접미사 뒤에 한 번 더 붙는 단어(shinyoung-invest-login.com 등). 로그인·고객 응대
+# 페이지를 흉내 내는 단어만 추려 핵심 접미사와 곱한다(원본 이름에만 적용).
+second_suffixes:
+  - login
+  - signin
+  - secure
+  - auth
+  - verify
+  - account
+  - member
+  - mypage
+  - app
+  - mobile
+  - web
+  - home
+  - service
+  - help
+  - cs
+  - center
+  - event
+  - official
+  - online
+  - kr
+  - korea
+
 separators:
   - ""
   - "-"
@@ -440,3 +481,16 @@ search_queries:
   - 신영증권 입금계좌
   - 신영증권 고객센터
   - 신영증권 비대면계좌
+  # 2026-12-04 추가: 투자 사기·앱 설치 유도에 자주 쓰이는 검색어
+  - 신영증권 이벤트
+  - 신영증권 리딩방
+  - 신영증권 투자상담
+  - 신영증권 주식 카톡
+  - 신영증권 사칭
+  - 신영증권 앱 설치
+  - 신영증권 MTS 다운로드
+  - 신영증권 HTS 다운로드
+  - 신영증권 공모주
+  - 신영증권 VIP
+  - 신영증권 홈페이지
+  - Shinyoung Securities login

@@ -391,6 +391,36 @@ def generate_candidates(base_domain, keywords_cfg):
                 continue
             candidates.setdefault(f"{label}.{'.'.join(parts)}", "hangul")
 
+    # 10) 하이픈 표기 이름 (2026-12-04). shin-young-securities.com, my-sin-yeong.kr 등.
+    hyphen_names = set(keywords_cfg.get("hyphenated_names", []))
+    for name in hyphen_names:
+        add_labels([name], list(tlds) + list(ext_tlds), "hyphenated")
+        for suffix in list(suffixes) + list(extended):
+            for sep in separators:
+                for tld in CHAIN_TLDS:
+                    candidates.setdefault(f"{name}{sep}{suffix}{tld}", "hyphenated+suffix")
+        for prefix in prefixes:
+            for sep in separators:
+                for tld in CHAIN_TLDS:
+                    candidates.setdefault(f"{prefix}{sep}{name}{tld}", "hyphenated+prefix")
+
+    # 11) 접미사 단어를 이름 앞에 붙인 역순 조합 (2026-12-04). securities-shinyoung.com, invest-sinyeong.kr 등.
+    for name in {base_name} | variant_names:
+        for word in suffixes:
+            for sep in separators:
+                for tld in CHAIN_TLDS:
+                    candidates.setdefault(f"{word}{sep}{name}{tld}", "reverse_suffix")
+
+    # 12) 이름 + 핵심 접미사 + 두 번째 접미사 (2026-12-04). shinyoung-invest-login.com 등. 원본 이름에만.
+    for suffix in suffixes:
+        for second in keywords_cfg.get("second_suffixes", []):
+            if second == suffix:
+                continue
+            for sep1 in separators:
+                for sep2 in separators:
+                    for tld in CHAIN_TLDS:
+                        candidates.setdefault(f"{base_name}{sep1}{suffix}{sep2}{second}{tld}", "double_suffix")
+
     candidates.pop(base_domain, None)
     return candidates
 

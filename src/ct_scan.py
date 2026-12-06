@@ -36,7 +36,21 @@ DEFAULT_PATTERNS = [
     "%shlnyong%",
     "%shlnyoung%",
     "%shinyoun%",
-    "%xn--9i1b86k%",  # 신영증권 punycode 접두
+    # 2026-12-04 확장: 나머지 로마자 표기·기적발 유사 표기·한글 도메인(punycode)
+    "%shinyung%",
+    "%sinyung%",
+    "%sinyong%",
+    "%shinyeoung%",
+    "%sinyeoung%",
+    "%shinyeung%",
+    "%shlnyeong%",
+    "%shinyoug%",
+    "%shinnyoung%",
+    "%shinyouung%",
+    "%xn--zf0bl81bxicv3e%",  # 신영증권 (기존 xn--9i1b86k는 신영증권의 punycode가 아니어서 교체)
+    "%xn--zv4b80d%",          # 신영, 신영투자(xn--zv4b80dh8anyw) 등 "신영"으로 시작하는 이름
+    "%xn--jj0b780bxici9a%",   # 신영금융
+    "%xn--zf4b13bx3ditavbw5f%",  # 신영자산운용
 ]
 
 
