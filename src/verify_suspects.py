@@ -653,9 +653,7 @@ def latest_csv(pattern: str) -> Path | None:
     return Path(matches[-1]) if matches else None
 
 
-def collect_candidates(
-    include_domain_scan: bool = True, max_candidates: int = 80, all_listed: bool = False
-) -> dict[str, list[str]]:
+def collect_candidates(include_domain_scan: bool = True, max_candidates: int = 80) -> dict[str, list[str]]:
     """최신 CT·NRD·urlscan·(선택)domain_scan 결과에서 정밀 검증할 후보 도메인을 모은다."""
     whitelist, blacklist, reviewed = load_known_domains()
     cand_map: dict[str, list[str]] = {}
@@ -702,21 +700,11 @@ def collect_candidates(
             with open(p_ds, encoding="utf-8-sig") as f:
                 for row in csv.DictReader(f):
                     st = row.get("status")
-                    # all_listed(2026-12-04): 리포트에 오르는 등록 도메인 전체를 다시 정밀 검증
-                    if st == "NEW_SUSPECT" or (all_listed and st not in ("NOT_REGISTERED", "DNS_ERROR")):
+                    if st == "NEW_SUSPECT":
                         add(row["domain"], "brute_force")
                     elif st == "NOT_REGISTERED":
                         # domain_scan CSV는 STATUS_ORDER 순 정렬되어 있으므로 NOT_REGISTERED 나오면 종료
                         break
-
-    # 5) all_listed: 검색엔진 스캔 결과 도메인도 포함
-    if all_listed:
-        p_ss = latest_csv("search_scan_*.csv")
-        if p_ss:
-            with open(p_ss, encoding="utf-8-sig") as f:
-                for row in csv.DictReader(f):
-                    if row.get("status") == "NEW_SUSPECT" and row.get("domain"):
-                        add(row["domain"], "search_engine")
 
     # 기적발 도메인 중 활성 여부 추적용으로 후보가 너무 많지 않으면 제한 적용
     if len(cand_map) > max_candidates:
@@ -738,7 +726,6 @@ def run_verify(
     workers: int = 6,
     take_screenshots: bool = True,
     max_candidates: int = 80,
-    all_listed: bool = False,
 ) -> Path:
     init_db()
     whitelist, blacklist, reviewed = load_known_domains()
@@ -747,7 +734,7 @@ def run_verify(
     if domains:
         cand_map = {normalize_domain(d): ["manual"] for d in domains if normalize_domain(d)}
     else:
-        cand_map = collect_candidates(include_domain_scan=True, max_candidates=max_candidates, all_listed=all_listed)
+        cand_map = collect_candidates(include_domain_scan=True, max_candidates=max_candidates)
 
     print(
         f"[verify_suspects] 정밀 검증 대상 {len(cand_map)}개 "
@@ -817,12 +804,6 @@ def main():
     parser.add_argument("--workers", type=int, default=6, help="동시 검증 스레드 수 (기본 6)")
     parser.add_argument("--no-screenshots", action="store_true", help="화면 촬영 생략 (속도 우선)")
     parser.add_argument("--max-candidates", type=int, default=80, help="최대 검증 후보 수 (기본 80)")
-    parser.add_argument(
-        "--all-listed",
-        action="store_true",
-        help="NEW_SUSPECT뿐 아니라 리포트 목록의 등록 도메인 전체(클로킹 의심·키워드 불일치·무응답·기적발,"
-        " 검색엔진 결과 포함)를 다시 정밀 검증. --max-candidates를 충분히 크게 함께 지정할 것",
-    )
     args = parser.parse_args()
 
     run_verify(
@@ -830,7 +811,6 @@ def main():
         workers=args.workers,
         take_screenshots=not args.no_screenshots,
         max_candidates=args.max_candidates,
-        all_listed=args.all_listed,
     )
 
 

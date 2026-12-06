@@ -84,7 +84,6 @@ python src/nrd_scan.py --feed-file path/to/nrd.zip        # 로컬 NRD 파일 �
 python src/urlscan_hunt.py --size 50                      # urlscan.io 공개 색인 헌팅
 python src/verify_suspects.py --workers 6                 # 최신 후보 일괄 정밀 검증
 python src/verify_suspects.py --domains example.com ...   # 특정 도메인 수동 정밀 검증
-python src/verify_suspects.py --all-listed --max-candidates 3000   # 리포트 목록의 등록 도메인 전체 재검증
 python src/report.py                                      # 최신 결과 파일 병합 리포트 재생성
 ```
 
@@ -130,10 +129,8 @@ PC·모바일 화면 썸네일(클릭 시 확대), 도메인 개설일, 한글 �
 
 전 세계 공개 CA(Let's Encrypt, ZeroSSL, Cloudflare 등)가 HTTPS 인증서를 발급할 때 자동 기록되는
 Certificate Transparency 공개 장부(`crt.sh`)에서 신영증권 브랜드 표기(`%shinyoung%`, `%shinyeong%`,
-`%sinyeong%`, `%sinyoung%`, `%shinyong%`, `%shlnyong%`, `%shlnyoung%`, `%shinyoun%` 등)를 조회한다.
-2026-12-04에 나머지 로마자 표기(`%shinyung%`, `%sinyong%` 등)와 오타(`%shinyoug%`, `%shinnyoung%`), 한글 도메인 punycode
-(`신영증권`=`xn--zf0bl81bxicv3e`, `신영`·`신영투자`=`xn--zv4b80d…`, `신영금융`, `신영자산운용`)를 더해 23개로 늘렸다. 기존에 쓰던
-`%xn--9i1b86k%`는 신영증권의 punycode가 아니어서 교체했다. 미등록 도메인에 대한 불필요한 DNS 질의가 0건이며, 사전(dictionary)에 없는 신조어·모든 TLD·서브도메인까지 포착한다.
+`%sinyeong%`, `%sinyoung%`, `%shinyong%`, `%shlnyong%`, `%shlnyoung%`, `%shinyoun%`, 한글 punycode `%xn--9i1b86k%`)를
+조회한다. 미등록 도메인에 대한 불필요한 DNS 질의가 0건이며, 사전(dictionary)에 없는 신조어·모든 TLD·서브도메인까지 포착한다.
 
 ### 2) 전 세계 신규 등록 도메인(NRD) 일일 대조 (`src/nrd_scan.py`)
 
@@ -145,8 +142,7 @@ Certificate Transparency 공개 장부(`crt.sh`)에서 신영증권 브랜드 �
 
 도메인 이름에 `shinyoung` 계열이 전혀 없는 사칭 사이트라도 페이지 `<title>`이나 본문에 신영증권 흔적을 남기는 경우가 많다.
 `urlscan.io` 공개 검색 API로 `page.title:"신영증권"`, `page.title:"Shinyoung Securities"`, `"1588-8588"`,
-`domain:shinyoung*` 등을 조회하고(2026-12-04: `page.title:"SHINYOUNG"`, MTS/HTS 제목, 로마자·유사문자·한글 도메인 접두,
-`"www.shinyoung.com"`을 언급하는 비공식 페이지 등 7개 쿼리 추가, 합계 12개), 정상 포털·언론·공공기관(`BENIGN_MAJOR_DOMAINS`)을 제외한 비공식 후보를 추출한다.
+`domain:shinyoung*` 등을 조회하고, 정상 포털·언론·공공기관(`BENIGN_MAJOR_DOMAINS`)을 제외한 비공식 후보를 추출한다.
 
 ### 4) 스텔스 PC/모바일 검증 · 위험도 스코어링 · 신고서 패키징 (`src/verify_suspects.py`)
 

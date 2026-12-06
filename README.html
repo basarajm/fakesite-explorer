@@ -89,7 +89,6 @@ python src/nrd_scan.py --feed-file path/to/nrd.zip        # 로컬 NRD 파일 �
 python src/urlscan_hunt.py --size 50                      # urlscan.io 공개 색인 헌팅
 python src/verify_suspects.py --workers 6                 # 최신 후보 일괄 정밀 검증
 python src/verify_suspects.py --domains example.com ...   # 특정 도메인 수동 정밀 검증
-python src/verify_suspects.py --all-listed --max-candidates 3000   # 리포트 목록의 등록 도메인 전체 재검증
 python src/report.py                                      # 최신 결과 파일 병합 리포트 재생성
 </code></pre>
 <h3 id="v1-보조-실행-기존-브루트포스-검색엔진">v1 보조 실행 (기존 브루트포스 · 검색엔진)</h3>
@@ -127,10 +126,8 @@ PC·모바일 화면 썸네일(클릭 시 확대), 도메인 개설일, 한글 �
 <h3 id="1-CT-로그-감시-srcct_scanpy">1) CT 로그 감시 (<code>src/ct_scan.py</code>)</h3>
 <p>전 세계 공개 CA(Let's Encrypt, ZeroSSL, Cloudflare 등)가 HTTPS 인증서를 발급할 때 자동 기록되는
 Certificate Transparency 공개 장부(<code>crt.sh</code>)에서 신영증권 브랜드 표기(<code>%shinyoung%</code>, <code>%shinyeong%</code>,
-<code>%sinyeong%</code>, <code>%sinyoung%</code>, <code>%shinyong%</code>, <code>%shlnyong%</code>, <code>%shlnyoung%</code>, <code>%shinyoun%</code> 등)를 조회한다.
-2026-12-04에 나머지 로마자 표기(<code>%shinyung%</code>, <code>%sinyong%</code> 등)와 오타(<code>%shinyoug%</code>, <code>%shinnyoung%</code>), 한글 도메인 punycode
-(<code>신영증권</code>=<code>xn--zf0bl81bxicv3e</code>, <code>신영</code>·<code>신영투자</code>=<code>xn--zv4b80d…</code>, <code>신영금융</code>, <code>신영자산운용</code>)를 더해 23개로 늘렸다. 기존에 쓰던
-<code>%xn--9i1b86k%</code>는 신영증권의 punycode가 아니어서 교체했다. 미등록 도메인에 대한 불필요한 DNS 질의가 0건이며, 사전(dictionary)에 없는 신조어·모든 TLD·서브도메인까지 포착한다.</p>
+<code>%sinyeong%</code>, <code>%sinyoung%</code>, <code>%shinyong%</code>, <code>%shlnyong%</code>, <code>%shlnyoung%</code>, <code>%shinyoun%</code>, 한글 punycode <code>%xn--9i1b86k%</code>)를
+조회한다. 미등록 도메인에 대한 불필요한 DNS 질의가 0건이며, 사전(dictionary)에 없는 신조어·모든 TLD·서브도메인까지 포착한다.</p>
 <h3 id="2-전-세계-신규-등록-도메인NRD-일일-대조-srcnrd_scanpy">2) 전 세계 신규 등록 도메인(NRD) 일일 대조 (<code>src/nrd_scan.py</code>)</h3>
 <p><code>whoisds.com</code>의 무료 일일 NRD 피드(하루 약 7만~14만 건)를 내려받아 <code>src/common.py</code>의 <code>match_brand_domain()</code>으로
 로컬 메모리에서 수 초 만에 전수 대조한다. 아직 HTTPS 인증서를 발급받지 않았거나 사기범이 선점만 해둔 도메인도 조기 포착할 수 있다.
@@ -138,8 +135,7 @@ Certificate Transparency 공개 장부(<code>crt.sh</code>)에서 신영증권 �
 <h3 id="3-비도메인-웹-흔적-역추적-srcurlscan_huntpy">3) 비도메인 웹 흔적 역추적 (<code>src/urlscan_hunt.py</code>)</h3>
 <p>도메인 이름에 <code>shinyoung</code> 계열이 전혀 없는 사칭 사이트라도 페이지 <code>&lt;title&gt;</code>이나 본문에 신영증권 흔적을 남기는 경우가 많다.
 <code>urlscan.io</code> 공개 검색 API로 <code>page.title:"신영증권"</code>, <code>page.title:"Shinyoung Securities"</code>, <code>"1588-8588"</code>,
-<code>domain:shinyoung*</code> 등을 조회하고(2026-12-04: <code>page.title:"SHINYOUNG"</code>, MTS/HTS 제목, 로마자·유사문자·한글 도메인 접두,
-<code>"www.shinyoung.com"</code>을 언급하는 비공식 페이지 등 7개 쿼리 추가, 합계 12개), 정상 포털·언론·공공기관(<code>BENIGN_MAJOR_DOMAINS</code>)을 제외한 비공식 후보를 추출한다.</p>
+<code>domain:shinyoung*</code> 등을 조회하고, 정상 포털·언론·공공기관(<code>BENIGN_MAJOR_DOMAINS</code>)을 제외한 비공식 후보를 추출한다.</p>
 <h3 id="4-스텔스-PC모바일-검증-위험도-스코어링-신고서-패키징-srcverify_suspectspy">4) 스텔스 PC/모바일 검증 · 위험도 스코어링 · 신고서 패키징 (<code>src/verify_suspects.py</code>)</h3>
 <p>수집된 후보와 기존 브루트포스의 <code>NEW_SUSPECT</code>를 병합해(화이트리스트·기검토 무관 제외) 아래 항목을 자동 검증한다:</p>
 <ul>
