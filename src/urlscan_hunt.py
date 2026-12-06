@@ -34,6 +34,14 @@ DEFAULT_QUERIES = [
     ("domain_prefix", "domain:shinyoung*"),
     ("domain_roman", "domain:shinyeong* OR domain:sinyeong* OR domain:sinyoung*"),
     ("cs_phone", '"1588-8588"'),
+    # 2026-12-04 확장
+    ("title_upper", 'page.title:"SHINYOUNG"'),
+    ("title_kr_short", 'page.title:"신영" AND page.title:"증권"'),
+    ("title_mts", 'page.title:"신영증권 MTS" OR page.title:"신영증권 HTS"'),
+    ("domain_roman2", "domain:shinyong* OR domain:sinyong* OR domain:shinyung* OR domain:sinyung*"),
+    ("domain_lookalike", "domain:shlnyong* OR domain:shlnyoung* OR domain:shinyoun*"),
+    ("domain_hangul", "domain:xn--zf0bl81bxicv3e* OR domain:xn--zv4b80d*"),
+    ("ref_official", '"www.shinyoung.com" AND NOT domain:shinyoung.com'),
 ]
 
 
